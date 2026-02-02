@@ -1,0 +1,1705 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\usepackage{tikz}
+\usepackage{ebgaramond}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\addtokomafont{disposition}{\rmfamily}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\usepackage{authblk}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Why does poverty increase time discounting? A mathematical model},
+  pdfauthor={Benoît de Courson; Willem Frankenhuis; Daniel Nettle},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Why does poverty increase time discounting? A mathematical model}
+\author{Benoît de Courson \and Willem Frankenhuis \and Daniel Nettle}
+\date{}
+\begin{document}
+\maketitle
+
+
+\subsection{Abstract}\label{abstract}
+
+People in situations of poverty tend to heavily discount the future.
+Despite robust evidence, the theoretical literature lacks satisfying
+models to explain why. Existing theories often invoke urgent needs to
+explain impatience, this intuition is not sufficient: in persistent
+poverty, one may need resources tomorrow as much as today. We show that
+previous models assume that poverty is temporary and improvement is
+expected, and predict discounting only under this condition, which is
+rarely realistic. Here, we present the first model showing that time
+discounting can be rational in persistent poverty. We propose a
+two-period model in which basic needs are captured by a `desperation
+threshold' -- a critical resource level above which agents aim to stay.
+In four stylized scenarios, we show analytically that agents discount
+the future near the threshold and are patient at intermediate resource
+levels. In line with the empirical record, time discounting increases on
+both sides of the threshold, while risk taking is polarized -- higher
+below the threshold, lower above. Unlike existing accounts, our
+explanation does not rely on assuming a future improvement in financial
+situation. Rather, it predicts a U-shaped effect of future expectations,
+with greater time discounting if the future will be either much better
+or much worse than the present, which can reconcile economic theory with
+ethnographic findings. Our findings suggest that addressing material
+scarcity directly, rather than attempting to alter future orientation,
+may be the most effective way to reduce time discounting and align
+behavior with true preferences.
+
+\subsection{Introduction}\label{introduction}
+
+People in situations of poverty tend to heavily discount the future
+(\citeproc{ref-reimers2009}{1}--\citeproc{ref-carvalho}{5}). A dramatic
+illustration of this phenomenon is `payday loans': each year, about ten
+million Americans with low incomes resort to short-term borrowing, at an
+annual interest rate of the order of 400\%
+(\citeproc{ref-banerjee2007}{6}--\citeproc{ref-bertrand2011}{8}). This
+association between poverty and time discounting has been documented
+since Malthus (\citeproc{ref-malthus1798essay}{9}), and causal evidence
+shows it works both ways (\citeproc{ref-doepke2008}{10}): not only do
+short-term oriented individuals accumulate less wealth
+(\citeproc{ref-sunde2022}{11}, \citeproc{ref-epper2020}{12}), but low
+resources also increase time discounting
+(\citeproc{ref-carvalho2016}{13}--\citeproc{ref-haushoferNegativeIncomeShocks2013}{15})
+-- the focus of our study. A recent review concludes that time
+discounting is the only known causally robust effect of poverty on
+decision making (\citeproc{ref-haushofer}{16}). This effect is of
+interest to several disciplines, including economics
+(\citeproc{ref-lawrance1991}{4}), sociology
+(\citeproc{ref-duvoux2023}{17}), psychology
+(\citeproc{ref-haushofer2014}{3}, \citeproc{ref-griskevicius2013}{18})
+and criminology (\citeproc{ref-vangelder2025}{19}). It has profound
+implications: time discounting has been proposed (i) as the common
+denominator of the `behavioural constellation of poverty' -- the set of
+behaviours more common in low-income populations
+(\citeproc{ref-pepper2017}{20}), (ii) as a possible reason for poverty
+persistence (\citeproc{ref-haushofer2014}{3}), and (iii) as a key reason
+for the higher prevalence of crime -- a behaviour that often brings
+short-term benefits and potential long-term legal troubles -- in
+deprived populations (\citeproc{ref-pepper2017}{20},
+\citeproc{ref-brezina2008}{21}).
+
+In stark contrast with the settled empirical case, it remains unclear
+\emph{why} poverty increases time discounting. Two perspectives have
+been proposed. The first treats high discounting as a symptom of a
+decision making degraded by stress (\citeproc{ref-haushofer2014}{3}),
+ego depletion (\citeproc{ref-spears2011}{22}) or a `tunneling effect':
+as Shah (\citeproc{ref-shah2012}{23}) put it, ``While focusing on the
+groceries from week to week, we might neglect next month's rent''
+(p.~682). In a similar vein, Banerjee (\citeproc{ref-banerjee2007}{6})
+suggest that not thinking about the future is ``emotionally wise
+{[}\ldots{]}, to avoid confronting the sheer inadequacy of the standard
+of living'' (p.~165).
+
+A second perspective, which we adopt here, proposes that high
+discounting is not dysfunctional, but an appropriate response to a
+context of poverty. A common argument concerns ``collection risks'': in
+poverty, people may be less likely to actually collect the future
+reward, for instance because of a higher mortality risk
+(\citeproc{ref-griskevicius2011}{24}). However, people with low incomes
+also exhibit high discount rates over very short periods of times
+(e.g.~weeks in the case of payday loans), where mortality risks are
+negligible (\citeproc{ref-riis-vestergaard2017}{25}). Furthermore, this
+class of explanations cannot account for the acute influence of
+`states', like hunger (\citeproc{ref-allen2021}{26},
+\citeproc{ref-wang2010sweet}{27}) or more generally financial need
+(\citeproc{ref-carvalho2016}{13}, \citeproc{ref-sharma2023}{28},
+\citeproc{ref-fitzpatrick2014}{29}) on time discounting: collection
+risks are an environment-level parameter, so should be unaffected by
+fluctuations in an individual's state. In any case, collection risks are
+only one side of the problem: poverty also plausibly increases how much
+one needs resources right now, and can thereby generate `waiting costs'
+(\citeproc{ref-mell2021}{30}). Many authors
+(\citeproc{ref-haushoferNegativeIncomeShocks2013}{15},
+\citeproc{ref-sharma2023}{28},
+\citeproc{ref-mell2021}{30}--\citeproc{ref-fisher1930}{33}) thus propose
+a simpler verbal justification, well summarised by the character Earn in
+the TV series \emph{Atlanta}: ``poor people don't have time for
+investments, because poor people are too busy trying not to be poor! I
+need to eat today, not in September\ldots{}''.
+
+However intuitive, Earn's argument is underspecified and potentially
+misleading. The optimal level of time discounting depends not only on
+the value of present consumption, but also on the (expected) value of
+future consumption. This value should also be high in situations of
+poverty, given that low resources today tends to be correlated with low
+resources tomorrow. Simply put, Earn will also need to eat in September;
+his current level of need is therefore not a sufficient reason to
+discount the future. The logic only holds if survival is at stake
+(\citeproc{ref-chavas2013}{34}) or if Earn has reasons to expect his
+situation to improve in the meantime -- that is, if his poverty is not a
+persistent condition, but a brief rough patch.
+
+The two attempts we are aware of to formalize Earn's argument --- one in
+economics (\citeproc{ref-epper2015}{32}) and one in evolutionary
+psychology (\citeproc{ref-mell2021}{30}) --- both make a strong
+assumption: that individuals in poverty expect their situation to
+improve. If someone expects to be even worse off in the future, these
+models instead predict patience (\citeproc{ref-epper2015}{32}). In
+reality, the ``truly disadvantaged'' populations
+(\citeproc{ref-wilson2012}{35}) tend to be stuck in poverty, and are
+often found by ethnographers to be pessimistic that the situation will
+improve
+(\citeproc{ref-macleod2018}{36}--\citeproc{ref-ingersoll1966}{38}).
+Among deprived populations, pessimism has been found to be associated
+with low savings (\citeproc{ref-gladstone2025}{39}), and in particular,
+offenders have been described in ethnographies as both extremely
+short-term oriented and particularly pessimistic about the future
+(\citeproc{ref-wilson2012}{35}, \citeproc{ref-dickinson2024}{40},
+\citeproc{ref-anderson2000}{41}). Thus, the literature lacks a model
+explaining why people tend to discount the future when they struggle to
+meet basic needs, and they do not expect their future to be brighter.
+
+In this paper, we show that Earn's argument is warranted if basic needs
+are conceptualised as a `desperation threshold'
+(\citeproc{ref-decourson}{42}). In contrast with the standard
+microeconomics model, the desperation threshold model (DTM) does not
+assume a concave mapping between resources and utility, but an S-shape.
+The utility function features a very steep region -- the desperation
+threshold -- where basic needs hang in the balance. It is flatter both
+above and below the threshold, as basic needs are, respectively,
+securely satisfied, and definitively unmet. Empirical tests have
+supported the DTM's utility function shape
+(\citeproc{ref-nettle_psychological_2025}{43}) and its predictions on
+risky decisions (\citeproc{ref-decourson2025}{44}). Here, we extend the
+DTM from the study of risk taking to the study of intertemporal
+decisions, introducing four distinct scenarios, varying the consequences
+of the desperation threshold on utility.
+
+Across all scenarios, discounting is highest near the threshold. This
+occurs not because the future is expected to require fewer resources,
+but because future needs are more uncertain: individual's situation may
+improve or worsen, both resulting in lower subjective resource
+valuation. For the same reason, directional future expectations amplify
+this effect: whether positive or negative, the future becomes
+comparatively less valuable than near the threshold. Thus, unlike
+previous approaches (\citeproc{ref-mell2021}{30},
+\citeproc{ref-epper2015}{32}), our result is not contingent on assuming
+that individuals in poverty are optimistic about the future. Rather, it
+reconciles those models highlighting optimism's role with evidence of
+the coexistence of extreme discounting and fatalism in deprived
+populations (\citeproc{ref-dickinson2024}{40},
+\citeproc{ref-anderson2000}{41}, \citeproc{ref-wilson1985}{45}).
+
+\subsection{Model}\label{model}
+
+We model an agent living for two periods (Fig. 1A), defined by a single
+state parameter: its level of resources, which changes stochastically
+over time. The agent begins with \(x_0\) resources. The resource level
+is subject to random shocks before the first time period, and between
+the first and the second. These shocks are independent and identically
+distributed, following a Normal distribution with mean zero and variance
+\(\sigma^2\), with \(\sigma\) representing environmental volatility.
+Between periods, a constant drift parameter \(d\) is applied to the
+resource level. This parameter captures future expectations:
+\(\mathbb{E}(x_2|x_1)= x_1 + d\), in other words one expects his state
+to improve over time if \(d>0\), to deteriorate if \(d<0\) and to remain
+unchanged if \(d=0\). For simplicity, we do not distinguish between
+consumption, income and wealth: the variables \(x_i\) summarises the
+material standing of the agent at time \(i\).
+
+The agent's preferences are represented by a utility function that
+depends on resource states in both periods, \(x_1\) and \(x_2\). Here,
+the desperation threshold concept could be translated into an
+intertemporal utility function in multiple ways. The threshold is
+verbally defined as a strong disutility below some level of resources
+(\citeproc{ref-decourson}{42}). Yet, it has been formalised in several,
+slightly different ways (\citeproc{ref-decourson2025}{44},
+\citeproc{ref-decourson2021}{46},
+\citeproc{ref-decoursonWhyViolenceHigh2023b}{47}). While these
+implementations yield qualitatively similar predictions regarding risk
+taking --- the variable of interest in previous studies --- their
+implications for time discounting may differ substantially across
+implementation. We identified four subtly different scenarios of the DTM
+idea within our two-period setup. For the sake of exhaustiveness, we
+present all four scenarios, highlighting the places where the results
+diverge. For simplicity we assume that utility is linearly related to
+resources other than at the threshold, where it takes a step-like jump.
+We neglect diminishing marginal utility at high resource levels, since
+our analysis focuses on decision making around the threshold.
+
+In Fig. 1, we define the four scenarios, along with conceptual figures
+and their intuitive names. In the first one, falling below the threshold
+incurs a fixed utility penalty \(w\). We call this scenario ``additive
+penalty'': being below the threshold in both periods generates twice the
+disutility of being below once (\(2w\)). Importantly, utility continues
+to decrease linearly below the threshold without a lower bound, meaning
+that the agent is still sensitive to her level of resources even if she
+can not meet the goal. The second function sets period utility to zero
+whenever resources fall below the threshold, rather than deducting a
+penalty. This function can represent `hibernation': being below the
+threshold makes it impossible to accumulate utility in the present, but
+preserves the possibility of doing in the future. The third function
+represents `game-over': being below the threshold cancels not only the
+utility of this time period, but also of possible future time periods.
+This captures irreversible consequences, such as eviction: even if
+resources become sufficient tomorrow, today's eviction cannot be undone.
+Our fourth function sets lifetime utility to zero if resources fall
+below the threshold in any period. Even if one has been above the
+threshold in the past, it has all been `in vain'. This can for instance
+capture starvation prior to reproduction: life terminates, and the
+previously accumulated physical capital is inconsequential.
+
+These utility functions give rise to a time orientation, i.e.~a degree
+of preference for sooner over later resources. We capture the agent's
+level of time discounting through her marginal rate of intertemporal
+substitution (MRIS) -- the amount one must receive tomorrow to willingly
+surrender one resource unit today. Formally, \[
+MRIS(x_0) = \frac{\frac{d\mathbb{E}(U)}{dx_1}}{\frac{d\mathbb{E}(U)}{dx_2}}
+\]
+
+In other words, the agent decides whether to discount the future based
+on her initial level of resources, by comparing to what extent an extra
+resource in the first time period increases her utility more than an
+extra resource in the second one. Note that economists often distinguish
+between genuine time discounting -- an exogenous disregard for future
+consequences just because they happen in the future -- from rational
+motives to prefer immediate rewards (\citeproc{ref-carvalho2016}{13},
+\citeproc{ref-haushofer}{16}). Here, we do not make such a distinction,
+as we aim to find rational explanations for time discounting. Note also
+that when computing the marginal utility in the first period, we assume
+that the extra resource is not present in the second period. This is
+simply a way to present the results in a more insightful way. Otherwise,
+\(MRIS > 1\) by construction: one always prefers to have the resource in
+the short-term, even if it is mainly useful in the long term. Note also
+that \(x_1\) and \(x_2\) are random variables. \(MRIS\) thus depends on
+\emph{expected} marginal utilities knowing only \(x_0\). By
+differentiating with respect to \(x_1\), we mean with respect to its
+expectation, while keeping \(\mathbb{E}(x_2)\) constant. This
+specification is necessary to obtain a meaningful discount factor: as we
+study discontinuous -- and therefore non-differentiable -- utility
+functions, the random shocks prior to each time point smooth utility,
+ensuring marginal utility is well-defined.
+
+\begin{verbatim}
+(-1.5, 5.0)
+\end{verbatim}
+
+\begin{verbatim}
+(-1.5, 5.0)
+\end{verbatim}
+
+\begin{verbatim}
+(-1.5, 5.0)
+\end{verbatim}
+
+\begin{verbatim}
+(-1.5, 5.0)
+\end{verbatim}
+
+\begin{verbatim}
+(-1.5, 5.0)
+\end{verbatim}
+
+\begin{verbatim}
+(-1.5, 5.0)
+\end{verbatim}
+
+\begin{verbatim}
+(-1.5, 5.0)
+\end{verbatim}
+
+\begin{verbatim}
+(-1.5, 5.0)
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{time_draft_files/figure-pdf/unnamed-chunk-2-1.pdf}}
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{time_draft_files/mediabag/svg_figure/figure.pdf}
+
+}
+
+\caption{Summary of the model assumptions.}
+
+\end{figure}%
+
+\subsection{Results}\label{results}
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{time_draft_files/figure-pdf/unnamed-chunk-4-1.pdf}}
+
+}
+
+\caption{Time discounting depending on the initial level of resources
+\(x_0\). Here, we assume neutral future expectations (\(d=0\)), and
+\(\sigma = 1\). The vertical dashed line marks the desperation
+threshold, the horizontal one marks time neutrality. The y-axis is
+truncated at .1 and 10 for legibility.}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{time_draft_files/figure-pdf/unnamed-chunk-4-2.pdf}}
+
+}
+
+\caption{Time discounting depending on the initial level of resources
+\(x_0\). Here, we assume neutral future expectations (\(d=0\)), and
+\(\sigma = 1\). The vertical dashed line marks the desperation
+threshold, the horizontal one marks time neutrality. The y-axis is
+truncated at .1 and 10 for legibility.}
+
+\end{figure}%
+
+\subsubsection{Analytical derivation}\label{analytical-derivation}
+
+We analyse our model by describing how time discounting, as measured by
+the MRIS varies depending on the agent's state \(x_0\), future
+expectations \(d\) and environment volatility \(\sigma\). Here, we give
+an intuitive account of the results, and develop some mathematical
+details of only the simpler cases that are time separable (the `additive
+penalty' and the `hibernation' scenario). In the appendix, we present
+detailed analytical derivations for all four scenarios, asymptotic
+approximations, and numerical sensitivity analysis.
+
+To derive marginal utilities formulas, we note that an extra resource
+has two effects on the agent's utility. First, a `level effect': it
+makes her richer on average. Second, the extra resource has a `threshold
+effect': it may push her above the threshold, which brings a utility of
+\(w\) with a weight \(\phi(x_0)\) -- the normal probability density
+function. This component follows the bell-shaped Gaussian curve, with a
+peak at \(x_0=0\). This captures the DTM intuition: one never needs
+resources more than on the threshold of desperation. The marginal
+utility decomposes naturally using the Leibniz rule: the `level effect'
+comes from differentiating under the integral, while the `threshold
+effect' arises from the change in probability mass at the threshold -- a
+boundary term. In the second time period, the agent faces a similar
+dilemma, hence the same functional form, only with a doubled variance
+due to the longer time horizon -- two disturbances instead of one are
+applied --, and a drift \(d\). In the additive penalty case, the MRIS
+simplifies to:
+\[MRIS = \frac{1+w\phi_{\sigma^2}(x_0)}{\underbrace{1}_{\text{level effect}}+\underbrace{w\phi_{2\sigma^2}(x_0+d)}_{\text{threshold effect}}}\]
+
+\subsubsection{The effect of resources}\label{the-effect-of-resources}
+
+In Fig. 2, we plot discounting levels depending on \(x_0\), assuming
+neutral future expectations (\(d=0\)). Above the threshold, all four
+utility scenarios yield qualitatively similar patterns. Far above the
+threshold, the agent exhibits time neutrality (\(MRIS \sim 1\)). This
+occurs because the threshold becomes irrelevant (\(\Phi(-x_0) = o(1)\)),
+and by assumption, resources in both periods yield equal utility.
+Slightly above the threshold, the agent should be patient
+(\(MRIS < 1\)), out of precaution: immediate needs are almost certainly
+met, but future needs remain at stake.
+
+The agent becomes impatient (\(MRIS > 1\)) when \(x_0\) is very close to
+the threshold. In this region, meeting the threshold hangs in the
+balance in both periods, but greater uncertainty about the future makes
+immediate gains more important. More precisely, she can thus be quite
+sure to need the resources in the short term, but in the long term, her
+situation is likely to have changed more. Whether her future condition
+improves or worsens, the probability of being near the threshold
+declines (Fig. 3), reducing the marginal value of future resources.
+
+Fig. 3 illustrates these two results by comparing the probability that a
+marginal resource shifts the agent above the threshold in each period.
+Analytically, for \(x_0 > 0\),
+\(\phi_{\sigma^2}(x_0) > \phi_{2\sigma^2}(x_0) \Longleftrightarrow x_0 < \sigma \sqrt{2\ln 2}\).
+This defines the region in which the agent prefers present resources in
+the `additive penalty' case:
+\(MRIS > 1 \Leftrightarrow x_0 < \sigma \sqrt{2\ln 2}\) (Fig. 3). In the
+`hibernation' scenario, it is a sufficient condition for \(MRIS > 1\)
+(see SI). This implies that the size of this `impatience' region is
+roughly proportional to the volatility \(\sigma\): higher uncertainty
+requires a higher buffer to be secure in the present. However,
+volatility does not affect overall time preference directionally.
+Instead, it acts like a scaling parameter, expanding both precautionary
+and impatient zones (Fig. S1). The pattern is also robust to changes in
+the parameter \(w\) (Fig. 6).
+
+These results are related to the more general concept of `prudence',
+defined in utility theory as the convexity of marginal utility --
+formally, the third derivative of the utility function, usually assumed
+to be positive. Under this assumption, uncertainty increases expected
+marginal utility: by Jensen's inequality, if \(U'\) is convex
+\(\mathbb{E}(U'(x)) \ge U'(\mathbb{E}(x))\). This leads to
+`precautionary savings': when future resources are on average equal to
+present ones but uncertain, one should save, as the risk of being worse
+off tomorrow outweighs the benefits of being better off now. However, in
+our model, marginal utility is bell-shaped in all four scenarios, and
+thus convex for high values -- hence patience at those level of
+resources -- but concave around the desperation threshold, at the cusp
+of the bell. This point of view allows to recover the above result in
+the time-separable scenarios: in the `additive penalty' scenario,
+\(U'''(x) > 0 \Longleftrightarrow |x|<\sigma\). Like in our model, this
+results in time discounting in a region centered around the threshold,
+and of a width proportional to \(\sigma\), but \(\sqrt{2\ln 2}\) smaller
+-- as this compares marginal utility in time \(1\) and \(1+\epsilon\)
+rather than time 1 and time 2 as in the above model. A concave marginal
+utility reverses the Jensen inequality:
+\(\mathbb{E}(U'(x)) \le U'(\mathbb{E}(x))\), meaning that uncertainty
+makes resources less useful in the future, in expectation. This
+reasoning is analogous to the one-dimensional heat equation: in our
+framework, time has a `diffusive' effect, it brings randomness, and
+therefore spreads marginal utility (Fig. 3). As in the heat equation
+(\(\frac{df}{dt}\propto \frac{d^2f}{d^2x}\)), a resource is expected to
+be less useful in the future if and only if expected marginal utility is
+concave at that point.
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{time_draft_files/figure-pdf/unnamed-chunk-5-5.pdf}}
+
+}
+
+\caption{Normal probability density functions \(\phi_{\sigma^2}\) and
+\(\phi_{2\sigma^2}\). They represent the probability density function of
+\(x_1\) and \(x_2\), assuming \(x_0 = 0\) and \(d=0\). Equivalently, due
+to the Gaussian density symmetry, they describe the likelihood that
+future resource levels \(x_1\) and \(x_2\) are exactly zero, given
+\(x_0=x\). This yields the `threshold effect' (see Results) on marginal
+utility: the probability that an extra resource pushes one above the
+threshold. In the central region (\(|x| < \sqrt{2ln(2)}\)), an extra
+resource is more valuable to cross the threshold in the first period
+than in the second, and vice versa outside this region.}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{time_draft_files/figure-pdf/unnamed-chunk-5-6.pdf}}
+
+}
+
+\caption{Normal probability density functions \(\phi_{\sigma^2}\) and
+\(\phi_{2\sigma^2}\). They represent the probability density function of
+\(x_1\) and \(x_2\), assuming \(x_0 = 0\) and \(d=0\). Equivalently, due
+to the Gaussian density symmetry, they describe the likelihood that
+future resource levels \(x_1\) and \(x_2\) are exactly zero, given
+\(x_0=x\). This yields the `threshold effect' (see Results) on marginal
+utility: the probability that an extra resource pushes one above the
+threshold. In the central region (\(|x| < \sqrt{2ln(2)}\)), an extra
+resource is more valuable to cross the threshold in the first period
+than in the second, and vice versa outside this region.}
+
+\end{figure}%
+
+Far below the threshold, the four utility scenarios diverge in their
+predictions. The `additive penalty' scenario predicts a symmetric
+pattern, in line with the symmetry of its utility function. When the
+threshold is out of reach, either because one is definitely above it, or
+definitely below it, utility becomes linear in this scenario (Fig. 1A),
+and the agent acts as if the threshold did not exist. In the
+`hibernation' case, the agent becomes infinitely patient: she receives
+no utility today, but keeps some hope for recovery tomorrow. Formally,
+since uncertainty increases over time, the agent has a higher chance of
+surpassing the threshold in the second period than in the first: as
+\(x_0 \to -\infty\), \(\phi_{\sigma^2}(x_0) = o(\phi_{2\sigma^2}(x_0))\)
+(Fig. 3). The best strategy is to accept to be below the threshold in
+the short term and bet on the second period -- hence the label
+`hibernation'. Such a strategy is not viable in the `game-over' and `all
+in vain' scenarios -- the game is over if \(x_1 < 0\). This leads to
+extreme time discounting below the threshold: one needs to eat today in
+order for there to be a tomorrow.
+
+\subsubsection{The effect of future
+expectations}\label{the-effect-of-future-expectations}
+
+In all scenarios except `all in vain', the effect of future expectations
+\(d\) on time preference is U-shaped (Fig. 4). The increasing
+discounting for large positive \(d\) is a known result: when tomorrow
+looks bright, one should prioritize present needs
+(\citeproc{ref-mell2021}{30}, \citeproc{ref-epper2015}{32}). By
+contrast, the increasing discounting for negative \(d\) is novel. It
+arises from the desperation threshold: if the threshold can still be
+reached today, but you strongly expect to fall below tomorrow, the best
+strategy is to enjoy the present. The effect is more pronounced in the
+`hibernation' and the `game-over' scenarios: in these two cases, if
+below the threshold in the second period, it does not matter how much
+below. In this case, the agent tries to enjoy today, as tomorrow will be
+equally awful whatever she does. Of course, this strategy is impossible
+in the `all in vain' scenario: if below the threshold in the second
+period, then the first period is also ruined, hence the monotonic effect
+of \(d\) in this setting (Fig. 4).
+
+The U-shape of Fig. 4 is valid for any \(x_0\), but the point of maximum
+patience shifts to \(d \approx -x_0\), that is, when
+\(\mathbb{E}(x_2) = 0\). In other words, patience peaks when the agent
+expects her basic needs to be in the balance in the long term, but not
+the short term. This result can be approached analytically in the
+`additive penalty' and the `hibernation' scenarios: for small \(|x_0|\)
+and high \(w\) -- that is, if the threshold is the main contribution on
+utility -- we have the following approximation:
+\(log(MRIS) \propto \frac{ln(2)}{2} + (d+x_0)^2 - 2x_0^2\), which is
+minimized when \(d=-x_0\). This approximation also explains the
+parabolic shape of log(MRIS) around \(0\): downward-opening with respect
+to \(x_0\) (Fig. 2) and upward-opening with respect to \(d\) (Fig. 4).
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{time_draft_files/figure-pdf/unnamed-chunk-6-9.pdf}}
+
+}
+
+\caption{Time discounting depending on future expectations \(d\), for
+\(x_0=0\) and \(\sigma=1\). Higher time discounting implies a stronger
+preference for the present. The vertical dashed line marks neutral
+future expectations, the horizontal one marks time neutrality. The
+y-axis is truncated at 1/30 and 30, for legibility.}
+
+\end{figure}%
+
+\subsection{Discussion}\label{discussion}
+
+Time discounting in poverty is often justified on intuitive grounds
+(\citeproc{ref-haushoferNegativeIncomeShocks2013}{15},
+\citeproc{ref-sharma2023}{28},
+\citeproc{ref-mell2021}{30}--\citeproc{ref-fisher1930}{33}) by what we
+have called Earn's argument: in poverty, one `needs to eat today', and
+thus prioritizes immediate needs. This paper began with a challenge to
+that idea: if one expects to also be in poverty tomorrow, then urgent
+needs today do not, by themselves, justify discounting the future.
+`Need' is a folk psychological concept, and a clearer specification is
+needed. Based on the desperation threshold model, we propose that need
+corresponds to a steep region in the utility function -- steeper than
+both above (where needs are met) and below (where they are definitely
+not). We introduced four stylized scenarios of need, each producing
+distinct predictions. These divergences show that Earn's argument is not
+trivial, and a formal model was needed. However, all four scenarios
+converge on one finding: near the desperation threshold, one should
+discount the future (Fig. 2). Counter-intuitively, this occurs not
+because the individual anticipates smaller needs, but because she
+anticipates being less likely to face them (Fig. 3). She definitely
+finds herself in need now, but is uncertain about whether she will find
+herself in need later; later, she may have either escaped poverty or
+fallen so far below that the additional resources then will be futile.
+
+Two additional factors can amplify this effect. First, when agents hold
+directional expectations about their future -- whether optimistic or
+pessimistic (\(d \ne 0\)), they expect to move further from the
+threshold in one direction or the other, and therefore discount the
+future more (Fig. 4). Second, when failing to meet the threshold carries
+irreversible consequences, as in the `game over' and `all in vain'
+scenarios, the agent focuses on short-term needs in order for there to
+be a tomorrow at all. This last result echoes previous models
+(\citeproc{ref-chavas2013}{34}), as well collection risk explanations,
+albeit in a state-dependent fashion. The two other effects (the effect
+of uncertainty and of \(d \ne 0\)) are however new, and direct
+consequences of the desperation threshold assumption.
+
+When only the `uncertainty' effect is present (Fig. 2A\&B), our model
+predicts only a modest effect on time discounting: at best,
+\(MRIS = \sqrt{2}\). This implies that one would require 1.41€ tomorrow
+to give up 1€ today. This result should not be interpreted literally:
+for technical and simplicity reasons (see Methods), our model compares
+two future time points rather than present versus future, with the
+second period being \(\sqrt{2}\) times more uncertain than the first. In
+fact, maximum discounting is determined by the ratio of the standard
+deviation of the resource levels at the two time periods. At the limit,
+if \(x_1\) was known almost perfectly and we kept a discontinuous
+utility function, our model yields infinite discounting at the threshold
+in all four scenarios. This result also has an intriguing consequence if
+we vary the delay between time periods: in standard random walks or
+Brownian motion, variance increases linearly with time, which makes the
+valuation of the reward proportional to the square root of the delay.
+This is reminiscent of hyperbolic discounting, but with an even more
+extreme `present bias': compared to exponential discounting, valuation
+drops heavily for short delays, and then very slowly. Thus, our model
+provides a possible rational explanation for non-exponential discounting
+and `present-bias' which is commonly observed empirically, but often
+interpreted as `time inconsistency' (\citeproc{ref-frederick2002}{48}).
+
+Importantly, this effect occurs on both sides of the desperation
+threshold (Fig. 2). This contrasts with the implications of the
+desperation threshold on risk taking (\citeproc{ref-decourson2021}{46},
+\citeproc{ref-decoursonWhyViolenceHigh2023b}{47}), that predict a shift
+from extreme risk taking to extreme risk avoidance at the threshold. In
+other words, the DTM predicts that while poverty has a polarizing effect
+on risk taking -- either increasing or decreasing it -- it uniformly
+increases time discounting. This aligns with empirical findings showing
+that poverty can increase or decrease risk taking, but that the effect
+on time discounting is consistently positive
+(\citeproc{ref-haushofer}{16}).
+
+What real-world behaviors might our model explain? We argue that it
+provides a new possible rational account of decisions that alleviate
+need in the short-term, even if they lead to possibly greater need
+later. It applies particularly well to behaviors like acquisitive crime
+in contexts of pressing need
+(\citeproc{ref-rossmo2022}{49}--\citeproc{ref-jacobscrime1999}{51}), or
+to payday loans uptake (\citeproc{ref-dobbie2013}{7},
+\citeproc{ref-bertrand2011}{8}). It does not, as presented here, account
+for, for example, high consumption of `temptation goods' in deprived
+populations (\citeproc{ref-banerjee2010}{52}). To extend the model to
+cover those goods, we would have to posit needs that those goods serve,
+such as reputational or signalling needs. Alternatively, the consumption
+of such goods may be a maladaptive byproduct of increased discounting
+whose `proper domain' (\citeproc{ref-sperber1994}{53}) is need goods.
+
+A second common prediction across our four scenarios is that when above
+the threshold but still vulnerable in the long run, one should be
+particularly patient, out of caution (Fig. 2). This intuition echoes the
+concept of `prudence' and `precautionary savings' in microeconomics.
+However, standard utility theory predicts precautionary saving across
+the social ladder, and in particular among individuals with low
+resources. In contrast, our model predicts that patience should peak
+among the `middle class', that Ravaillon
+(\citeproc{ref-ravallion2016}{54}) defines as those ``who are not
+considered `poor' in a specific society but face a non-negligible chance
+of falling into poverty'' (p.270). We are not aware of cross-sectional
+data supporting our prediction that the middle class is more patient
+than the upper class: on the contrary, Epper
+(\citeproc{ref-epper2020}{12}) finds that the negative association
+between resources and time discounting ``exists through the wealth
+distribution'' (p.~1177). However, our prediction echoes multiple
+theories in social sciences and economic history, which claim that
+patience and saving belong to so-called `middle class values'
+(\citeproc{ref-doepke2008}{10},
+\citeproc{ref-veblen1899}{55}--\citeproc{ref-mccloskey2007}{57}). This
+view is famously expressed by Weber (\citeproc{ref-weber1905}{56}), who
+argued that the `protestant ethic' --- emphasizing thrift and
+self-discipline --- emerged among the upper-middle class, not the
+aristocracy. Doepke (\citeproc{ref-doepke2008}{10}), studying
+18th-century Britain, drew a more direct link to discounting behavior:
+``the middle class developed a system of preferences and values centered
+around parsimony, the work ethic, and delay of gratification,'' whereas
+``members of the upper class displayed a low propensity to save and
+accumulated debt, which suggests low patience'' (p.~749--750). Our model
+also resonates with Sharma's work (\citeproc{ref-sharma2023}{28}), which
+finds that ``Perceptions of scarcity that threatened needs with shorter
+time horizons predicted a significantly increased preference for
+smaller, sooner outcomes {[}\ldots{]}, while perceptions of scarcity
+that threatened needs with longer time horizons predicted a
+significantly increased preference for larger, later outcomes''
+(p.~1040). We hope our model encourages further empirical work to
+rigorously test this prediction in contemporary populations.
+
+The four scenarios diverge sharply in their predictions far below the
+threshold (Fig. 2). If falling below the threshold has irreversible
+consequences (as in the `game over' and `all in vain' scenarios), the
+model predicts extreme impatience. In the `hibernation' case, the agent
+becomes maximally patient. In the `additive penalty' scenario, she
+remains time-neutral. We do not argue that one of the scenario best
+captures empirical reality. Rather, each scenario may correspond to
+different real-world situations, depending on which basic need is
+threatened. For example, threats to survival such as starvation may be
+best modeled as an irreversible threshold, whereas more symbolic or
+social needs --- such as Adam Smith's `linen shirt' --- may align with
+the logic of the `hibernation' scenario, and rental eviction may fall
+somewhere in between. In any case, the specific predictions below the
+threshold have limited implications for real-world population patterns.
+Such states are likely rare and transient, as one would seek external
+help or engage in risk-taking in this situation
+(\citeproc{ref-decourson}{42}). If these cases are indeed rare, all four
+scenarios converge on predicting an L-shaped association between
+resources and time discounting --- high discounting in poverty, patience
+in the middle class, and time neutrality among the wealthy.
+
+Our model also sheds light on how expectations about the future shape
+time preferences. In prior models of time discounting in poverty
+(\citeproc{ref-epper2015}{32}), and more generally in standard economic
+theory (\citeproc{ref-friedman1957}{58}), the effect of expectations is
+monotonic: the brighter one expects her future material situation to be,
+the more one prefers immediate resources. Yet in reality, extremely
+impatient behaviors such as acquisitive crime are often concentrated
+among populations with persistently pessimistic expectations
+(\citeproc{ref-anderson2000}{41}). In multiple large-scale surveys,
+Gladstone \& Pomerance (\citeproc{ref-gladstone2025}{39}) find an
+interaction effect: individuals with both low income and pessimistic
+beliefs save less than others (Fig. 4). Our model predicts a U-shaped
+effect of expectations. It can thus reconcile prior models -- we also
+find that optimism can generate time discounting -- with these empirical
+findings.
+
+Our findings have implications for public policy. Impatient behavior in
+poverty is frequently viewed as irrational and harmful both to
+individuals themselves and to society as a whole
+(\citeproc{ref-daly2005}{59}). It is often addressed as an unfortunate
+cognitive bias or failing, through interventions that aim to alter
+perceptions of the future (\citeproc{ref-rung2018}{60}). Our model
+suggests, instead, that high discounting is an appropriate response to
+material need, and therefore that directly addressing material need is
+the proper way of addressing discounting, while interventions on future
+orientation may be either ineffective or ethically questionable.
+Ensuring that everyone's basic needs are met would reduce impulsive
+behaviors and may yield positive externalities for society. It also
+makes a counterintuitive prediction: among middle-class individuals,
+anxiety about meeting future basic needs can lead to excessive saving
+--- and, as a result, under-consumption or under-investment. An
+ambitious welfare state could therefore enable people with both adequate
+and inadequate incomes to better align consumption with their actual
+preferences, rather than having to adapt their behavior to the looming
+threat of falling below a desperation threshold.
+
+\subsection{Acknowledgements}\label{acknowledgements}
+
+The authors thank Thomas Epper, Jean-Baptiste André, Aurélien Espic,
+Ulysse Klatzmann, Camille Boissel and Arnaud Wolff for helpful
+discussions.
+
+\subsection{Funding}\label{funding}
+
+\subsection{References}\label{references}
+
+\phantomsection\label{refs}
+\begin{CSLReferences}{0}{1}
+\bibitem[\citeproctext]{ref-reimers2009}
+\CSLLeftMargin{1. }%
+\CSLRightInline{S. Reimers, E. A. Maylor, N. Stewart, N. Chater,
+Associations between a one-shot delay discounting measure and age,
+income, education and real-world impulsive behavior. \emph{Personality
+and individual differences} \textbf{47}, 973--978 (2009).}
+
+\bibitem[\citeproctext]{ref-green1996}
+\CSLLeftMargin{2. }%
+\CSLRightInline{L. Green, J. Myerson, D. Lichtman, S. Rosen, A. Fry,
+\href{https://doi.org/10.1037/0882-7974.11.1.79}{Temporal discounting in
+choice between delayed rewards: The role of age and income}.
+\emph{Psychology and Aging} \textbf{11}, 79--84 (1996).}
+
+\bibitem[\citeproctext]{ref-haushofer2014}
+\CSLLeftMargin{3. }%
+\CSLRightInline{J. Haushofer, E. Fehr,
+\href{https://doi.org/10.1126/science.1232491}{On the psychology of
+poverty}. \emph{Science} \textbf{344}, 862--867 (2014).}
+
+\bibitem[\citeproctext]{ref-lawrance1991}
+\CSLLeftMargin{4. }%
+\CSLRightInline{E. C. Lawrance, Poverty and the rate of time preference:
+Evidence from panel data. \emph{Journal of Political economy}
+\textbf{99}, 54--77 (1991).}
+
+\bibitem[\citeproctext]{ref-carvalho}
+\CSLLeftMargin{5. }%
+\CSLRightInline{L. S. Carvalho,
+{``\href{https://doi.org/10.2139/ssrn.1625524}{Poverty and Time
+Preference}''} (Social Science Research Network (SSRN), 2010).}
+
+\bibitem[\citeproctext]{ref-banerjee2007}
+\CSLLeftMargin{6. }%
+\CSLRightInline{A. V. Banerjee, E. Duflo,
+\href{https://www.jstor.org/stable/30033705}{The economic lives of the
+poor}. \emph{The Journal of Economic Perspectives} \textbf{21}, 141--168
+(2007).}
+
+\bibitem[\citeproctext]{ref-dobbie2013}
+\CSLLeftMargin{7. }%
+\CSLRightInline{W. Dobbie, P. M. Skiba,
+\href{https://doi.org/10.1257/app.5.4.256}{Information Asymmetries in
+Consumer Credit Markets: Evidence from Payday Lending}. \emph{American
+Economic Journal: Applied Economics} \textbf{5}, 256--282 (2013).}
+
+\bibitem[\citeproctext]{ref-bertrand2011}
+\CSLLeftMargin{8. }%
+\CSLRightInline{M. Bertrand, A. Morse,
+\href{https://doi.org/10.1111/j.1540-6261.2011.01698.x}{Information
+Disclosure, Cognitive Biases, and Payday Borrowing}. \emph{The Journal
+of Finance} \textbf{66}, 1865--1893 (2011).}
+
+\bibitem[\citeproctext]{ref-malthus1798essay}
+\CSLLeftMargin{9. }%
+\CSLRightInline{T. R. Malthus,
+\emph{\href{https://oll.libertyfund.org/title/malthus-an-essay-on-the-principle-of-population-1798}{An
+essay on the principle of population}} (J. Johnson, 1798).}
+
+\bibitem[\citeproctext]{ref-doepke2008}
+\CSLLeftMargin{10. }%
+\CSLRightInline{M. Doepke, F. Zilibotti,
+\href{https://doi.org/10.1162/qjec.2008.123.2.747}{Occupational choice
+and the spirit of capitalism}. \emph{The Quarterly Journal of Economics}
+\textbf{123}, 747--793 (2008).}
+
+\bibitem[\citeproctext]{ref-sunde2022}
+\CSLLeftMargin{11. }%
+\CSLRightInline{U. Sunde, \emph{et al.},
+\href{https://academic.oup.com/restud/article/89/5/2806/6447525}{Patience
+and comparative development}. \emph{The Review of Economic Studies}
+\textbf{89}, 2806--2840 (2022).}
+
+\bibitem[\citeproctext]{ref-epper2020}
+\CSLLeftMargin{12. }%
+\CSLRightInline{T. Epper, \emph{et al.},
+\href{https://doi.org/10.1257/aer.20181096}{Time Discounting and Wealth
+Inequality}. \emph{American Economic Review} \textbf{110}, 1177--1205
+(2020).}
+
+\bibitem[\citeproctext]{ref-carvalho2016}
+\CSLLeftMargin{13. }%
+\CSLRightInline{L. S. Carvalho, S. Meier, S. W. Wang,
+\href{https://doi.org/10.1257/aer.20140481}{Poverty and Economic
+Decision-Making: Evidence from Changes in Financial Resources at
+Payday}. \emph{American Economic Review} \textbf{106}, 260--284 (2016).}
+
+\bibitem[\citeproctext]{ref-handa2020}
+\CSLLeftMargin{14. }%
+\CSLRightInline{S. Handa, D. Seidenfeld, G. Tembo,
+\href{https://doi.org/10.1086/702997}{The impact of a large-scale
+poverty-targeted cash transfer program on intertemporal choice}.
+\emph{Economic Development and Cultural Change} \textbf{69}, 485--512
+(2020).}
+
+\bibitem[\citeproctext]{ref-haushoferNegativeIncomeShocks2013}
+\CSLLeftMargin{15. }%
+\CSLRightInline{J. Haushofer, D. Schunk, E. Fehr,
+{``\href{https://ideas.repec.org/p/iso/educat/0132.html}{Negative Income
+Shocks Increase Discount Rates}''} (University of Zurich, 2013).}
+
+\bibitem[\citeproctext]{ref-haushofer}
+\CSLLeftMargin{16. }%
+\CSLRightInline{J. Haushofer, D. Salicath, The psychology of poverty:
+Where do we stand? \emph{Social Philosophy and Policy} \textbf{40},
+150--184 (2023).}
+
+\bibitem[\citeproctext]{ref-duvoux2023}
+\CSLLeftMargin{17. }%
+\CSLRightInline{N. Duvoux, \emph{L'avenir confisqué: Inégalités de temps
+vécu, classes sociales et patrimoine} (PUF, 2023).}
+
+\bibitem[\citeproctext]{ref-griskevicius2013}
+\CSLLeftMargin{18. }%
+\CSLRightInline{V. Griskevicius, \emph{et al.}, When the economy
+falters, do people spend or save? Responses to resource scarcity depend
+on childhood environments. \emph{Psychological science} \textbf{24},
+197--205 (2013).}
+
+\bibitem[\citeproctext]{ref-vangelder2025}
+\CSLLeftMargin{19. }%
+\CSLRightInline{J.-L. van Gelder, W. E. Frankenhuis,
+\href{https://doi.org/10.1146/annurev-criminol-022422-124536}{Short-Term
+Mindsets and Crime}. \emph{Annual Review of Criminology} \textbf{8},
+333--358 (2025).}
+
+\bibitem[\citeproctext]{ref-pepper2017}
+\CSLLeftMargin{20. }%
+\CSLRightInline{G. V. Pepper, D. Nettle,
+\href{https://doi.org/10.1017/S0140525X1600234X}{The behavioural
+constellation of deprivation: Causes and consequences}. \emph{Behavioral
+and Brain Sciences} \textbf{40} (2017).}
+
+\bibitem[\citeproctext]{ref-brezina2008}
+\CSLLeftMargin{21. }%
+\CSLRightInline{T. Brezina, E. Tekin, V. Topalli,
+{``\href{https://doi.org/10.3386/w14279}{{"}Might not be a tomorrow{"}:
+a multi-methods approach to anticipated early death and youth crime}''}
+(2008).}
+
+\bibitem[\citeproctext]{ref-spears2011}
+\CSLLeftMargin{22. }%
+\CSLRightInline{D. Spears, Economic decision-making in poverty depletes
+behavioral control. \emph{The BE Journal of Economic Analysis \& Policy}
+\textbf{11} (2011).}
+
+\bibitem[\citeproctext]{ref-shah2012}
+\CSLLeftMargin{23. }%
+\CSLRightInline{A. K. Shah, S. Mullainathan, E. Shafir,
+\href{https://doi.org/10.1126/science.1222426}{Some consequences of
+having too little}. \emph{Science} \textbf{338}, 682--685 (2012).}
+
+\bibitem[\citeproctext]{ref-griskevicius2011}
+\CSLLeftMargin{24. }%
+\CSLRightInline{V. Griskevicius, J. M. Tybur, A. W. Delton, T. E.
+Robertson, \href{https://doi.org/10.1037/a0022403}{The influence of
+mortality and socioeconomic status on risk and delayed rewards: A life
+history theory approach}. \emph{Journal of Personality and Social
+Psychology} \textbf{100}, 1015--1026 (2011).}
+
+\bibitem[\citeproctext]{ref-riis-vestergaard2017}
+\CSLLeftMargin{25. }%
+\CSLRightInline{M. I. Riis-Vestergaard, J. Haushofer,
+\href{https://doi.org/10.1017/S0140525X17001091}{Stuff goes wrong, so
+act now}. \emph{Behavioral and Brain Sciences} \textbf{40}, e340
+(2017).}
+
+\bibitem[\citeproctext]{ref-allen2021}
+\CSLLeftMargin{26. }%
+\CSLRightInline{C. Allen, D. Nettle,
+\href{https://doi.org/10.1007/s12144-019-0141-7}{Hunger and
+socioeconomic background additively predict impulsivity in humans}.
+\emph{Current Psychology} \textbf{40}, 2275--2289 (2021).}
+
+\bibitem[\citeproctext]{ref-wang2010sweet}
+\CSLLeftMargin{27. }%
+\CSLRightInline{X.-T. Wang, R. D. Dvorak, Sweet future: Fluctuating
+blood glucose levels affect future discounting. \emph{Psychological
+Science} \textbf{21}, 183--188 (2010).}
+
+\bibitem[\citeproctext]{ref-sharma2023}
+\CSLLeftMargin{28. }%
+\CSLRightInline{E. Sharma, S. M. Tully, X. Wang, Scarcity and
+intertemporal choice. \emph{Journal of Personality and Social
+Psychology} \textbf{125}, 1036 (2023).}
+
+\bibitem[\citeproctext]{ref-fitzpatrick2014}
+\CSLLeftMargin{29. }%
+\CSLRightInline{K. Fitzpatrick, A. Coleman-Jensen,
+\href{https://doi.org/10.1086/679388}{Food on the fringe: Food
+insecurity and the use of payday loans}. \emph{Social Service Review}
+\textbf{88}, 553--593 (2014).}
+
+\bibitem[\citeproctext]{ref-mell2021}
+\CSLLeftMargin{30. }%
+\CSLRightInline{H. Mell, N. Baumard, J.-B. André,
+\href{https://doi.org/10.1016/j.evolhumbehav.2021.02.003}{Time is money.
+Waiting costs explain why selection favors steeper time discounting in
+deprived environments}. \emph{Evolution and Human Behavior} \textbf{42},
+379--387 (2021).}
+
+\bibitem[\citeproctext]{ref-frankenhuis2020}
+\CSLLeftMargin{31. }%
+\CSLRightInline{W. E. Frankenhuis, D. Nettle,
+\href{https://doi.org/10.1177/0963721419881154}{The Strengths of People
+in Poverty}. \emph{Current Directions in Psychological Science}
+\textbf{29}, 16--21 (2020).}
+
+\bibitem[\citeproctext]{ref-epper2015}
+\CSLLeftMargin{32. }%
+\CSLRightInline{T. Epper, Income expectations, limited liquidity, and
+anomalies in intertemporal choice. \emph{University of St. Gallen,
+School of Economics and Political Science Discussion Paper No}
+\textbf{19} (2015).}
+
+\bibitem[\citeproctext]{ref-fisher1930}
+\CSLLeftMargin{33. }%
+\CSLRightInline{I. Fisher, \emph{The theory of interest} (Macmillan,
+1930).}
+
+\bibitem[\citeproctext]{ref-chavas2013}
+\CSLLeftMargin{34. }%
+\CSLRightInline{J.-P. Chavas,
+\href{https://doi.org/10.1016/j.euroecorev.2013.01.002}{On the
+microeconomics of food and malnutrition under endogenous discounting}.
+\emph{European Economic Review} \textbf{59}, 80--96 (2013).}
+
+\bibitem[\citeproctext]{ref-wilson2012}
+\CSLLeftMargin{35. }%
+\CSLRightInline{W. J. Wilson, \emph{The Truly Disadvantaged: The Inner
+City, the Underclass, and Public Policy} (University of Chicago Press,
+2012).}
+
+\bibitem[\citeproctext]{ref-macleod2018}
+\CSLLeftMargin{36. }%
+\CSLRightInline{J. MacLeod,
+\emph{\href{https://doi.org/10.1201/9780429495458}{Ain't no makin' it:
+Aspirations and attainment in a low-income neighborhood, third
+edition}}, 3rd Ed. (Routledge, 2018).}
+
+\bibitem[\citeproctext]{ref-bernard2011}
+\CSLLeftMargin{37. }%
+\CSLRightInline{T. Bernard, S. Dercon, A. S. Taffesse, Beyond fatalism:
+An empirical exploration of self-efficacy and aspirations failure in
+ethiopia. (2011).}
+
+\bibitem[\citeproctext]{ref-ingersoll1966}
+\CSLLeftMargin{38. }%
+\CSLRightInline{J. Ingersoll,
+\href{https://doi.org/10.2307/3316805}{Fatalism in village thailand}.
+\emph{Anthropological Quarterly} \textbf{39}, 200--225 (1966).}
+
+\bibitem[\citeproctext]{ref-gladstone2025}
+\CSLLeftMargin{39. }%
+\CSLRightInline{J. J. Gladstone, J. Pomerance,
+\href{https://doi.org/10.1037/pspp0000530}{A glass half full of money:
+Dispositional optimism and wealth accumulation across the income
+spectrum}. \emph{Journal of Personality and Social Psychology}
+\textbf{128}, 147--195 (2025).}
+
+\bibitem[\citeproctext]{ref-dickinson2024}
+\CSLLeftMargin{40. }%
+\CSLRightInline{T. Dickinson, V. Topalli, R. Wright, A criminology of
+time. \emph{The British Journal of Criminology} \textbf{42}, 1--17
+(2025).}
+
+\bibitem[\citeproctext]{ref-anderson2000}
+\CSLLeftMargin{41. }%
+\CSLRightInline{E. Anderson, \emph{Code of the street: Decency,
+violence, and the moral life of the inner city}, Reprint edition (W. W.
+Norton \& Company, 2000).}
+
+\bibitem[\citeproctext]{ref-decourson}
+\CSLLeftMargin{42. }%
+\CSLRightInline{B. de Courson, W. Frankenhuis, J.-L. van Gelder, D.
+Nettle, Explaining the paradoxical effects of poverty on decision
+making: The desperation threshold model. (2025).
+\url{https://doi.org/10.31234/osf.io/bdvpa_v1}.}
+
+\bibitem[\citeproctext]{ref-nettle_psychological_2025}
+\CSLLeftMargin{43. }%
+\CSLRightInline{D. Nettle, A. Wolff,
+{``\href{https://doi.org/10.31234/osf.io/ztvmp_v1}{Psychological utility
+functions for income are s-shaped: Evidence from {UK} adults}''}
+({PsyArXiv}, 2025).}
+
+\bibitem[\citeproctext]{ref-decourson2025}
+\CSLLeftMargin{44. }%
+\CSLRightInline{B. de Courson, W. E. Frankenhuis, D. Nettle,
+\href{https://doi.org/10.1098/rspb.2024.2071}{Poverty is associated with
+both risk avoidance and risk taking: Empirical evidence for the
+desperation threshold model from the UK and france}. \emph{Proceedings
+of the Royal Society B: Biological Sciences} \textbf{292}, 20242071
+(2025).}
+
+\bibitem[\citeproctext]{ref-wilson1985}
+\CSLLeftMargin{45. }%
+\CSLRightInline{M. Wilson, M. Daly, Competitiveness, risk taking, and
+violence: The young male syndrome. \emph{Ethology and Sociobiology}
+\textbf{6}, 59--73 (1985).}
+
+\bibitem[\citeproctext]{ref-decourson2021}
+\CSLLeftMargin{46. }%
+\CSLRightInline{B. De Courson, D. Nettle,
+\href{https://doi.org/10.1038/s41598-020-80897-8}{Why do inequality and
+deprivation produce high crime and low trust?} \emph{Scientific Reports}
+\textbf{11}, 1937 (2021).}
+
+\bibitem[\citeproctext]{ref-decoursonWhyViolenceHigh2023b}
+\CSLLeftMargin{47. }%
+\CSLRightInline{B. de Courson, W. E. Frankenhuis, D. Nettle, J.-L. Van
+Gelder, Why is violence high and persistent in deprived communities? A
+formal model. \emph{Proceedings of the Royal Society B} \textbf{290},
+20222095 (2023).}
+
+\bibitem[\citeproctext]{ref-frederick2002}
+\CSLLeftMargin{48. }%
+\CSLRightInline{S. Frederick, G. Loewenstein, T. O'Donoghue, Time
+discounting and time preference: A critical review. \emph{Journal of
+Economic Literature} \textbf{40}, 351--401 (2002).}
+
+\bibitem[\citeproctext]{ref-rossmo2022}
+\CSLLeftMargin{49. }%
+\CSLRightInline{D. K. Rossmo, L. Summers,
+\href{https://doi.org/10.1016/j.jcrimjus.2022.101923}{Uncertainty and
+heuristics in offender decision-making: Deviations from rational
+choice}. \emph{Journal of Criminal Justice} \textbf{81}, 101923 (2022).}
+
+\bibitem[\citeproctext]{ref-topalli2015}
+\CSLLeftMargin{50. }%
+\CSLRightInline{V. Topalli, R. Wright, R. Fornango,
+\href{https://doi.org/10.1093/bjc/42.2.337}{Drug dealers, robbery and
+retaliation. Vulnerability, deterrence and the contagion of violence}.
+\emph{British Journal of Criminology} \textbf{70}, 337--351 (2015).}
+
+\bibitem[\citeproctext]{ref-jacobscrime1999}
+\CSLLeftMargin{51. }%
+\CSLRightInline{B. A. Jacobs, R. Wright,
+\href{https://doi.org/10.1111/j.1745-9125.1999.tb00482.x}{Stick-up,
+street culture, and offender motivation*}. \emph{Criminology : an
+interdisciplinary journal} \textbf{37}, 149174 (1999).}
+
+\bibitem[\citeproctext]{ref-banerjee2010}
+\CSLLeftMargin{52. }%
+\CSLRightInline{A. Banerjee, S. Mullainathan,
+{``\href{https://doi.org/10.3386/w15973}{The shape of temptation:
+Implications for the economic lives of the poor}''} (National Bureau of
+Economic Research, 2010).}
+
+\bibitem[\citeproctext]{ref-sperber1994}
+\CSLLeftMargin{53. }%
+\CSLRightInline{D. Sperber, {``The modularity of thought and the
+epidemiology of representations''} in Cambridge University Press,
+(1994), pp. 39--67.}
+
+\bibitem[\citeproctext]{ref-ravallion2016}
+\CSLLeftMargin{54. }%
+\CSLRightInline{M. Ravallion, M. Ravallion, \emph{The economics of
+poverty: History, measurement, and policy} (Oxford University Press,
+2016).}
+
+\bibitem[\citeproctext]{ref-veblen1899}
+\CSLLeftMargin{55. }%
+\CSLRightInline{T. Veblen, \emph{The theory of the leisure class: An
+economic study of institutions} (Macmillan, 1899).}
+
+\bibitem[\citeproctext]{ref-weber1905}
+\CSLLeftMargin{56. }%
+\CSLRightInline{M. Weber, Die protestantische ethik und der geist des
+kapitalismus. \emph{Archiv für Sozialwissenschaft und Sozialpolitik}
+\textbf{21}, 1110 (1905).}
+
+\bibitem[\citeproctext]{ref-mccloskey2007}
+\CSLLeftMargin{57. }%
+\CSLRightInline{D. N. McCloskey,
+\emph{\href{https://press.uchicago.edu/ucp/books/book/chicago/B/bo3750637.html}{The
+Bourgeois Virtues: Ethics for an Age of Commerce}} (University of
+Chicago Press, 2007).}
+
+\bibitem[\citeproctext]{ref-friedman1957}
+\CSLLeftMargin{58. }%
+\CSLRightInline{M. Friedman, \emph{A theory of the consumption function}
+(Princeton University Press, 1957).}
+
+\bibitem[\citeproctext]{ref-daly2005}
+\CSLLeftMargin{59. }%
+\CSLRightInline{M. Daly, M. Wilson, Carpe diem: Adaptation and devaluing
+the future. \emph{The quarterly review of Biology} \textbf{80}, 55--60
+(2005).}
+
+\bibitem[\citeproctext]{ref-rung2018}
+\CSLLeftMargin{60. }%
+\CSLRightInline{J. M. Rung, G. J. Madden, Experimental reductions of
+delay discounting and impulsive choice: A systematic review and
+meta-analysis. \emph{Journal of experimental psychology: general}
+\textbf{147}, 1349 (2018).}
+
+\end{CSLReferences}
+
+\subsection{Appendix}\label{appendix}
+
+\newpage
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\subsubsection{Mathematical derivations}\label{mathematical-derivations}
+
+\begin{longtable}[]{@{}lll@{}}
+\caption{Parameters used in the model}\tabularnewline
+\toprule\noalign{}
+Symbol & Interpretation & Type \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Symbol & Interpretation & Type \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x_0\) & Initial resource level & Parameter \\
+\(x_1\) & Resource level in \(t_1\) & Random variable \\
+\(x_2\) & Resource level in \(t_2\) & Random variable \\
+\(\sigma\) & Resource noise between time periods & Parameter \\
+\(d\) & Future resource expectations & Parameter \\
+\(w\) & Utility jump at the threshold & Parameter \\
+\(U(.,.)\) & Utility function & Function \\
+\(\mathbb{E}(U)\) & Expected utility & Function \\
+\(\frac{d\mathbb{E}(U)}{d.}\) & Marginal utility & Function \\
+\(MRIS\) & Marginal rate of intertemporal substitution & Outcome \\
+\end{longtable}
+
+\paragraph{Dynamics}\label{dynamics}
+
+The agent starts with a resource level \(x_0\), and lives through two
+time periods. Between each time period, she is affected by a random
+perturbation, normally distributed with mean 0 and variance
+\(\sigma^2\), with \(\sigma\) capturing the future uncertainty. In
+\(x_2\), we also add a `drift' parameter \(d\), representing the agent's
+expectation -- if \(d>0\), she expects her situation to improve, while
+if \(d<0\), she expects it to degrade. We also add the possibility to
+add a small resource \(\Delta x_i\) in either of the time steps, to
+study the marginal effect of having more resources at some point in
+time. Note that these terms are only present in one time period: the
+term \(\Delta x_1\) is absent in the second time period -- we justify
+this choice in the Methods section of the main manuscript.
+
+In other words, \[x_1 = x_0 + \Delta x_1 + \epsilon_1
+\] And,
+\[x_2 = x_1 + \Delta x_2 + d + \epsilon_2 = x_0 + \Delta x_2 + d + \epsilon_1 + \epsilon_2,\]
+
+with \(\forall i \in \{1,2\}, \epsilon_i \sim \mathcal{N}(0,\sigma^2)\)
+
+\paragraph{Additive penalty}\label{additive-penalty}
+
+In this scenario, the utility is the final state, minus a penalty for
+each period spent below the threshold 0.
+
+\[
+U(x_1,x_2) = x_1 + x_2 - w*(x_1<0+x_2<0)
+\]
+
+Clearly, \(x_1 \sim \mathcal{N}(x_0,\sigma^2)\)
+\(x_2 \sim \mathcal{N}(x_0,2\sigma^2)\)
+
+We have (denoting \(\phi_\sigma\) the normal probability density of mean
+0 and variance \(\sigma^2\):
+
+\[
+\begin{aligned}
+\mathbb{E}(U) &=  2x_0 - w(p(x_1 <0) + p(x_2<0))\\
+&=  2x_0 - w(p(\epsilon_1 <-x_0) + p(\epsilon_1 + \epsilon_2<-x_0 -d))\\
+&=2x_0 - w\left( \int_{-\infty}^{-x_0}\phi_\sigma(x)dx + \int_{-\infty}^{-x_0-d}\phi_{\sqrt{2}\sigma}(x)dx\right) \\
+&= 2x_0 -w \left( \int_{-\infty}^{-x_0}\frac{1}{\sigma}\phi(\frac x \sigma)dx + \int_{-\infty}^{-x_0-d}\frac{1}{\sqrt{2}\sigma}\phi\left(\frac{x}{\sqrt{2}\sigma}\right)dx\right)
+\end{aligned}
+\]
+
+To compute time discounting through the marginal rate of intertemporal
+substitution, we modify this formula by adding the option to add a small
+resource \(\Delta x_i\) in one of time steps. The formula becomes:
+
+\[
+\mathbb{E}(U) = 2x_0 + \Delta x_1 + \Delta x_2 -w \left( \int_{-\infty}^{-x_0-\Delta x_1}\frac{1}{\sigma}\phi(\frac x \sigma)dx + \int_{-\infty}^{-x_0-d - \Delta x_2}\frac{1}{\sqrt{2}\sigma}\phi\left(\frac{x}{\sqrt{2}\sigma}\right)dx\right) \]
+
+Now, we compute the MRIS, which is defined as:
+\[MRIS = \frac{\frac{d E(U)}{d x_1}}{\frac{d E(U)}{d x_2}}\]
+
+By \(dx_i\), we mean that we look at the marginal effect of the resource
+\(\Delta x_1\) on utility.
+
+In our case, differentiating under the integral and using the symmetry
+of the normal density, we get:
+
+\[MRIS(x_0) = \frac{1+\frac w\sigma\phi(\frac{x_0}{\sigma}) }{1+\frac{w}{\sqrt 2 \sigma}\phi(\frac{x_0+d}{\sqrt{2}\sigma})}
+\]
+
+We can make a few observations: if \(d=0\), the MRIS is an even function
+(\(\forall x_0 \in \mathbb{R}, MRIS(-x_0) = MRIS(x_0)\)), symmetrical
+around the desperation threshold 0. It reaches a maximum at 0, that is,
+at the desperation threshold (\(MRIS'(0) = 0\), \(MRIS''(0) < 0\)). This
+maximum is:
+
+\[
+MRIS(0) = \frac{1+\frac{w}{\sqrt{2 \pi}\sigma}}{1+\frac{w}{2\sqrt \pi\sigma}}
+\]
+
+This maximum discounting value clearly increases with \(w\) (more
+generally one can prove that for all \(x_0\) values \(MRIS(x_0)\)
+increases with \(w\)). For very high values of \(w\) (a situation where
+utility approximates a step function around the threshold), we have:
+
+\[
+MRIS(0) \to \sqrt{2}
+\]
+
+For \(d=0\), we can derive analytically the condition for the agent to
+discount the future:
+
+\[
+\begin{aligned}
+MRIS > 1 &\Longleftrightarrow \frac{d E(U)}{d x_1} > \frac{d E(U)}{d x_2} \\
+&\Longleftrightarrow 1+\frac w\sigma\phi(\frac{x_0}{\sigma}) > 1+\frac{w}{\sqrt 2 \sigma}\phi(\frac{x_0}{\sqrt{2}\sigma}) \\
+&\Longleftrightarrow e^{-x^2/2\sigma^2} > \frac{1}{\sqrt{2}} e^{-x^2/4\sigma^2}\\
+&\Longleftrightarrow e^{-x^2/4\sigma^2} > \frac{1}{\sqrt{2}} \\
+&\Longleftrightarrow \frac{-x^2}{4\sigma^2} > ln(\frac{1}{\sqrt{2}}) = \frac{-ln(2)}{2}\\
+&\Longleftrightarrow |x| < \sigma\sqrt{2ln(2)}
+\end{aligned}
+\]
+
+For extreme values of \(x_0\), \(\phi = o(1)\) whatever the variance, so
+\(MRIS \to 1\) for \(x \to ±\infty\).
+
+\paragraph{Hibernation}\label{hibernation}
+
+Now, utility is: \[
+U(x_1,x_2) = (x_1+w)(x_1 > 0) + (x_2+w)(x_2 > 0)
+\]
+
+Therefore, \[
+\mathbb{E}(U) = \int_{-x_0-\Delta x_1}^{+\infty}(x_0+\Delta x_1 +x+w)\phi(x)dx + \int_{-\infty}^{+\infty}\int_{-x_0-d-y - \Delta x_2}^{+\infty}(x_0+\Delta x_2 + x+y+d+w)\phi(x)\phi(y)dxdy
+\] Marginal utilities are computed in a similar way as in the previous
+scenario, using Leibniz rule: \[
+\frac{d\mathbb{E}(U)}{dx_1} = \int_{-x_0}^{+\infty}\phi_\sigma(x)dx + w \phi_\sigma(-x_0) =\Phi_\sigma(x_0) + w\phi_\sigma(x_0) = \Phi(x_0/\sigma) + \frac w\sigma\phi(x_0/\sigma)
+\]
+
+\[
+\frac{d\mathbb{E}(U)}{dx_2} = \int_{-x_0-d}^{+\infty}\frac{1}{\sigma\sqrt{2}}\phi(\frac{x}{\sigma\sqrt{2}})dxdy + \frac{w}{\sigma\sqrt{2}}\phi(\frac{x_0+d}{\sigma\sqrt{2}}) = \Phi(\frac{x_0+d}{\sigma\sqrt{2}}) + \frac{w}{\sigma\sqrt{2}}\phi(\frac{x_0+d}{\sigma\sqrt{2}})
+\] Like in the first scenario, marginal utility in the second time
+period has the same shape as in the first, with only an increased
+variance. The formula has an intuitive interpretation. It is the
+probability to be above the threshold by that time (in which case you
+derive utility from extra resources), plus the density at the threshold,
+weighted by \(w\) (the utility at the threshold).
+
+It is not possible to derive analytically a necessary and sufficient
+condition for \(MRIS > 1\), but the one found in the first scenario can
+be shown to be a sufficient condition for positive \(x_0\). Numerical
+results show that this actual region is slightly larger (see Fig. 2B in
+the main manuscript).
+
+Indeed, if \(x_0 > 0\),
+\(\Phi_\sigma(x_0) > \Phi_{\sqrt{2}\sigma}(x_0)\), and as in the
+previous scenario,
+\(\phi_\sigma(x_0) > \phi_{\sqrt{2}\sigma}(x_0) \Longleftrightarrow|x_0| < \sigma\sqrt{2ln(2)}\).
+
+Therefore,
+\(0<x_0<\sigma\sqrt{2ln(2)} \Longrightarrow \frac{d\mathbb{E}(U)}{dx_1} > \frac{d\mathbb{E}(U)}{dx_2} \Longrightarrow MRIS > 1\).
+
+For \(x_0 \to +\infty\), in both cases \(\Phi \to 1\) and \(\phi \to 0\)
+(intuitively, one becomes sure to be above the threshold, and the
+density at the threshold vanishes). Clearly,
+\(\frac{d\mathbb{E}(U)}{dx_1} \to 1\) and
+\(\frac{d\mathbb{E}(U)}{dx_2} \to 1\), so \(MRIS \to 1\).
+
+For \(x_0 \to -\infty\), in both cases Mills ratio implies that
+\(\Phi = o(\phi)\): it becomes very unlikely to be above the threshold,
+so the dominant contribution to marginal utility comes form the
+possibility that the resources help overcome the threshold. In this
+case, however, \(\phi_{\sigma} = o(\phi_{\sqrt{2}\sigma})\): the normal
+distribution with a higher variance decays much slower. This implies
+that \(\frac{d\mathbb{E}(U)}{dx_1} = o(\frac{d\mathbb{E}(U)}{dx_2})\),
+so \(MRIS \to 0\).
+
+For \(x_0 \to +\infty\), clearly \(P(x_1 > 0 \cap x_2 > 0) \to 1\) and
+the other terms become negligible, so \(MRIS \to 1\).
+
+\paragraph{All in vain}\label{all-in-vain}
+
+Now, \[
+U(x_1,x_2) = (w+x_2)(x_1 > 0 \cap x_2 > 0)
+\]
+
+Therefore, \[
+\mathbb{E}(U) = \int_{-x_0-\Delta x_1}^{+\infty}\int_{-x_0-\Delta x_2 - d-y}^{+\infty}(w + x_0 + \Delta x_1 + \Delta x_2 + x + y) \phi(x) \phi(y) dx dy
+\]
+
+\[
+\begin{aligned}
+\frac{d\mathbb{E}(U)}{dx_1}  & =  1\cdot \int_{-x_0}^{+\infty}\int_{-x_0-d-y}^{+\infty}\phi(x) \phi(y) dx dy + \phi(x_0)\int_{-d}^{+\infty}(w+d+x)\phi(x)dx \\
+& = P(x_1 > 0 \cap x_2 > 0) + \phi_\sigma(x_0)((w+d) \Phi_\sigma(d) + \sigma^2\phi_\sigma(x_0+d))
+\end{aligned}
+\]
+
+This formula is cumbersome, but can be interpreted. The first term is
+the probability to be able to derive utility from the resources. The
+second term is the density to be at the threshold in the first time
+period, weighted by several parameters. First, \(w+d\), as \(x_1=0\),
+\(\mathbb{E}(x_2) =d\), so one expects to get a utility \(w+d\). Second,
+\(\Phi_\sigma(d)\), which is the probability to stay above the threshold
+in the second time period, given that \(x_1 = 0\) (if one falls back
+below the threshold in the second period, having reached it in the first
+is useless). Last, one adds \(\sigma^2\phi_\sigma(x_0+d))\), which is
+the partial expectation of \(x_2\) conditional on x\_2 \textgreater{} 0:
+there is a chance that one gets more resources in the second period,
+which brings utility that one would not have had if not above the
+threshold in the first.
+
+The marginal utility in the second period is: \[
+\frac{d\mathbb{E}(U)}{dx_2} = 1\cdot \int_{-x_0}^{+\infty}\int_{-x_0-y}^{+\infty}\phi(x) \phi(y) dx dy + w\cdot\int_{-x_0}^{+\infty}\phi(y)\phi(-x_0-d-y)dy
+\]
+
+The second member simplifies (after a change of variable):
+
+\[
+\begin{aligned}
+\frac{d\mathbb{E}(U)}{dx_2} &= P(x_1 > 0 \cap x_2 > 0) + \frac{e^{\frac{-(x_0+d)^2}{4}}}{{2\pi\sigma^2}}\int_{-x_0}^{+\infty}e^{(\sqrt{2}y+(x_0+d)/\sqrt{2})^2/2}dy \\
+&= P(x_1 > 0 \cap x_2 > 0) + w\phi_{\sqrt{2}\sigma}\left( x_0+d \right)\Phi_{\sqrt{2}\sigma}(x_0-d)
+\end{aligned}
+\] This formula is simpler to interpret: the first term is still the
+probability to enjoy the extra resource because above the threshold in
+both periods, and the second is the density of \(x_2\) in 0
+(intuitively, the chance that the extra resource pushes one above the
+threshold), weighted by \(w\) (the utility at the threshold), and
+\(\Phi_{\sqrt{2}\sigma}(x_0-d)\) gives, intuitively, the probability to
+have been above the threshold in the first period given that one is
+right at the threshold in the second.
+
+For very low values of \(x_0\), we can look for equivalents of the
+terms. First, we get the equivalent for the probability to be above in
+both time steps. The intuition here is that the normal density decays so
+fast that the majority of the probability mass allowing survival is
+concentrated just above 0. So, if \(x_1>0\) in spite of \(x_0 << 0\),
+most likely \(x_1 \sim 0\), and then we need \(\epsilon_2 > -d\) to stay
+above the threshold in \(t_2\). Formally, we split the integral and show
+that the rest becomes negligible. Here goes:
+
+\[
+\begin{aligned}
+\mathbb{P}(x_1 > 0, x_2 > 0) &= \int_{-x_0}^{+\infty} \int_{-x_0 - y}^{+\infty} \phi(x) \phi(y)\,dx\,dy \\
+&= \int_{-x_0}^{+\infty} \int_{0}^{+\infty} \phi(x) \phi(y)\,dx\,dy + \int_{-x_0}^{+\infty} \int_{-x_0 - y - d}^{-d} \phi(x) \phi(y)\,dx\,dy \\
+&= \Phi(x_0) \Phi(d) + R(x_0)
+\end{aligned}
+\] Now, inside the rest integral, we remark that
+\(\forall x \in [-x_0 - y - d,-d], \phi(x) \le \phi(-d) = \phi(d)\). We
+minimize the rest, and then we can make an explicit integration of the
+lower bound.
+
+\[
+\begin{aligned}
+0 \le R(x_0) &\le \phi(d) \int_{-x_0 }^{+\infty} \phi(y)(x_0+y)dy \\
+&= \phi(d)\left[ x_0\Phi(x_0) + \phi(x_0)\right]
+\end{aligned}
+\] Now, we use the Mills ratio: for very negative \(x\), we have: \[
+x\Phi(x) \sim -\phi(x)\left(1 - \frac1{x^2} + o(\frac1{x^2}) \right)
+\] Therefore, \[
+R(x_0) = O(\frac{\phi(x_0)}{x^2}) = o(\Phi(x_0))
+\]
+
+Since we have:
+
+\(\Phi(x_0) \Phi(d) \le \mathbb{P}(x_1 \> 0, x_2 \> 0) \le \Phi(x_0) \Phi(d) + R(x_0)\)
+
+And \(R(x_0) = o(\Phi(x_0)\Phi(d))\), the upper bound is equivalent to
+the lower bound, and by a sandwich theorem, we have: \[
+\mathbb{P}(x_1 > 0, x_2 > 0) \sim \Phi_\sigma(x_0) \Phi_\sigma(d) \sim -\sigma^2\Phi_\sigma(d)\frac{\phi_\sigma(x_0)}{x_0}
+\]
+
+For \(w > 0\), the other member of \(\frac{d\mathbb{E}(U)}{dx_1}\) is
+clearly dominant, and we have:
+
+\[
+\frac{d\mathbb{E}(U)}{dx_1} \sim w\frac{\phi(x_0/\sigma)}{\sigma} \Phi(d/\sigma)
+\]
+
+As for \(\frac{d\mathbb{E}(U)}{dx_2}\), we can compute an equivalent of
+the second member, using Mills ratio and simplifying:
+
+\[
+w\,\phi_{\sqrt{2}\sigma}(x_0+d)\Phi_{\sqrt{2}\sigma}(x_0-d)
+\sim -\frac{w\sigma\,\phi(x_0/\sigma)\phi(d/\sigma)}{x_0}
+\]
+
+Let us assume that \(w\) is large enough, so that this term dominates
+the other term -- otherwise the terms are of the same order and we can
+combine them, leading to a similar behavior. In this case, we obtain:
+
+\[
+\begin{aligned}
+MRIS \sim \frac{w\frac{\phi(x_0/\sigma)}{\sigma}\Phi(d/\sigma)}{-\frac{w\sigma\,\phi(x_0/\sigma)\phi(d/\sigma)}{x_0}}
+\sim -x_0\frac{\Phi(d/\sigma)}{\sigma\phi(d/\sigma)}
+\end{aligned}
+\]
+
+For \(x_0 \to +\infty\), clearly \(P(x_1 > 0 \cap x_2 > 0) \to 1\) and
+the other terms become negligible, so \(MRIS \to 1\).
+
+\paragraph{Game-over}\label{game-over}
+
+In this scenario, the utility function is: \[
+U(x_1,x_2) = (x_1+w)(x_1>0) + (x_2+w)(x_1 > 0 \cap x_2 > 0)
+\]
+
+Therefore, \[
+\mathbb{E}(U) =  \int_{-x_0-\Delta x_1}^{+\infty}(x_0+\Delta x_1 + x+w)\phi(x)dx + \int_{-x_0}^{+\infty}\int_{-x_0-\Delta x_2 -y}^{+\infty}(w + x_0 +\Delta x_2 + x + y + d) \phi(x) \phi(y) dx dy
+\]
+
+Marginal utility in the first period is:
+
+\[
+\frac{d\mathbb{E}(U)}{dx_1} = \Phi_\sigma(x_0) + w\phi_\sigma(x_0) + \phi_\sigma(x_0)((w+d)\Phi_\sigma(d) + \sigma^2\phi_\sigma(d))
+\]
+
+The computation of marginal utility in \(t_2\) is the same as the
+previous model: \[
+\frac{d\mathbb{E}(U)}{dx_2} = P(x_1 \> 0 \cap x_2 \> 0) + w\phi_{\sqrt{2}\sigma}\left( x_0+d \right)\Phi_{\sqrt{2}\sigma}(x_0-d)\]
+
+Using the same reasoning as in the previous scenario, we can show that
+the MRIS becomes asymptotically linear for \(x_0 \to -\infty\), but with
+a steeper asymptotic slope. For high \(w\), we have:
+
+\[
+MRIS \sim -x_0\frac{1+\Phi(d/\sigma)}{\sigma\phi(d/\sigma)}
+\]
+
+We note that for \(d=0\), the slope is precisely three time steeper than
+in the `all in vain' scenario. For \(d >> 0\), it is two times steeper.
+For \(d<<0\), it is infinitely steeper.
+
+\subsubsection{Sensitivity analysis}\label{sensitivity-analysis}
+
+The main text shows the effect of \(x_0\) and \(d\) on time discounting.
+Here, we present the effect of the other parameters (\(\sigma\) and
+\(w\)).
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{time_draft_files/figure-pdf/unnamed-chunk-7-11.pdf}}
+
+}
+
+\caption{Time discounting depending on resources, for high and low
+resource noise between periods. The solid line denotes \(σ = 1\), the
+dashed line denotes \(σ = 2\). The y-axis is truncated at .1 and 10 for
+legibility.}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+{\centering \pandocbounded{\includegraphics[keepaspectratio]{time_draft_files/figure-pdf/unnamed-chunk-8-13.pdf}}
+
+}
+
+\caption{Time discounting depending on resources, for high and low
+utility jump at the desperation threshold. The solid line denotes low
+jump (\(w = 10\)), the dashed line denotes high jump (\(w = 20\)). The
+y-axis is truncated at .1 and 10 for legibility.}
+
+\end{figure}%
+
+
+
+
+\end{document}
