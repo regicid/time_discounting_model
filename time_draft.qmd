@@ -3,43 +3,14 @@ title: "Why does poverty increase time discounting? A mathematical model"
 format:
   pdf:
     keep-tex: true
-  
-
-affiliations:
-  - id: lse
-    name: London School of Economics, Department of Methodology
-  - id: nicod
-    name: >
-      Institut Jean Nicod, Département d’études cognitives,
-      Ecole Normale Supérieure-PSL, EHESS, CNRS
-  - id: uva
-    name: University of Amsterdam
-  - id: mpi
-    name: Max Planck Institute for the Study of Crime, Security and Law
-  - id: northumbria
-    name: Department of Social Work, Education and Community Wellbeing,
-          Northumbria University  
-author:
-  - name: Benoît de Courson
-    affiliation:
-    - name: London School of Economics, Department of Methodology
-    - name: "Institut Jean Nicod, Département d’études cognitives, Ecole Normale Supérieure-PSL, EHESS,
-CNRS"
-  - name: Willem Frankenhuis
-    affiliation:
-    - name: University of Amsterdam 
-    - name: Max Planck Institute for the Study of Crime, Security and Law
-  - name: Daniel Nettle
-    affiliation:
-      - name: "Institut Jean Nicod, Département d’études cognitives, Ecole Normale Supérieure-PSL, EHESS,
-CNRS"
-      - name: Department of Social Work, Education and Community Wellbeing, Northumbria University
+    author: []
+        
+ 
 bibliography: references.bib
 link-citations: true
 csl: pnas.csl
-editor: visual
+
 header-includes:
-  - \usepackage{tikz}
   - \usepackage{ebgaramond}
   - \usepackage{hyperref}
   - \usepackage{booktabs}
@@ -49,6 +20,17 @@ header-includes:
   - \setlength{\parindent}{1.5em}
   - \setlength{\parskip}{0pt}
   - \usepackage{authblk}
+  - \renewcommand\Authsep{, }     % separator between authors
+  - \renewcommand\Authands{ and } % final "and" before last author
+  - \renewcommand\Affilfont{\small} % smaller font for affiliations
+  - \author[1,2]{Benoît de Courson}
+  - \author[3,4]{Willem E. Frankenhuis}
+  - \author[2,5]{Daniel Nettle}
+  - \affil[1]{London School of Economics, Department of Methodology}
+  - \affil[2]{Institut Jean Nicod, Département d’études cognitives, Ecole Normale Supérieure-PSL, EHESS, CNRS}
+  - \affil[3]{Institute for Biodiversity and Ecosystem Dynamics, University of Amsterdam}
+  - \affil[4]{Max Planck Institute for the Study of Crime, Security and Law}
+  - \affil[5]{Department of Social Work, Education and Community Wellbeing, Northumbria University}
 ---
 
 ```{r}
@@ -58,9 +40,15 @@ library(reticulate)
 use_python("/usr/bin/python3", required = TRUE)
 ```
 
-## Abstract
+### Abstract
+People in situations of poverty tend to heavily discount the future. Despite robust evidence, the theoretical literature lacks satisfying models to explain why. Existing theories often invoke urgent needs to explain impatience, but this intuition is not sufficient: in persistent poverty, one may need resources tomorrow as much as today. We show that previous models assume that poverty is temporary and improvement is expected, and predict discounting only under this condition, which is rarely realistic. Here, we present the first model showing that time discounting can be rational in persistent poverty. We propose a two-period model in which basic needs are captured by a 'desperation threshold' -- a critical resource level above which agents aim to stay. In four stylized scenarios, we show analytically that agents discount the future near the threshold and are patient at intermediate resource levels. In line with the empirical record, time discounting increases on both sides of the threshold, while risk taking is polarized -- higher below the threshold, lower above. Unlike existing accounts, our explanation does not rely on assuming a future improvement in financial situation. Rather, it predicts a U-shaped effect of future expectations, with greater time discounting if the future will be either much better or much worse than the present, which can reconcile economic theory with ethnographic findings. Our findings suggest that addressing material scarcity directly, rather than attempting to alter future orientation, may be the most effective way to reduce time discounting and align behavior with true preferences.
 
-People in situations of poverty tend to heavily discount the future. Despite robust evidence, the theoretical literature lacks satisfying models to explain why. Existing theories often invoke urgent needs to explain impatience, this intuition is not sufficient: in persistent poverty, one may need resources tomorrow as much as today. We show that previous models assume that poverty is temporary and improvement is expected, and predict discounting only under this condition, which is rarely realistic. Here, we present the first model showing that time discounting can be rational in persistent poverty. We propose a two-period model in which basic needs are captured by a 'desperation threshold' -- a critical resource level above which agents aim to stay. In four stylized scenarios, we show analytically that agents discount the future near the threshold and are patient at intermediate resource levels. In line with the empirical record, time discounting increases on both sides of the threshold, while risk taking is polarized -- higher below the threshold, lower above. Unlike existing accounts, our explanation does not rely on assuming a future improvement in financial situation. Rather, it predicts a U-shaped effect of future expectations, with greater time discounting if the future will be either much better or much worse than the present, which can reconcile economic theory with ethnographic findings. Our findings suggest that addressing material scarcity directly, rather than attempting to alter future orientation, may be the most effective way to reduce time discounting and align behavior with true preferences.
+### Significance statement
+People in poverty tend to favor immediate rewards over future ones, which often leads to poverty persistence and negative externalities. Yet existing theories can only explain such impatience by assuming that poverty is temporary and improvement is expected. We provide the first formal model showing that time discounting can be a rational response to persistent poverty. By introducing a desperation threshold that captures basic needs, we show that individuals discount the future when resources are near this threshold, even when they expect their situation to remain bad or worsen. Our model reconciles economic theory with ethnographic findings of both high discounting and pessimism in poverty, and suggests that reducing material scarcity is key to reducing time discounting.
+
+```{=latex}
+\newpage
+```
 
 ## Introduction
 
@@ -94,6 +82,7 @@ In other words, the agent decides whether to discount the future based on her in
 
 ```{python}
 #| echo: false
+#| include: false
 import matplotlib.pyplot as plt
 from matplotlib import rc
 from matplotlib import rcParams
@@ -148,8 +137,7 @@ ax.annotate(
 )
 
 plt.savefig("/Users/b.de-courson/code/time_discounting_model/svg_figure/1.png",bbox_inches="tight", pad_inches=.05)
-
-import matplotlib.pyplot as plt
+plt.close(fig)
 
 fig, ax = plt.subplots()
 
@@ -198,7 +186,7 @@ ax.annotate(
 )
 
 plt.savefig("/Users/b.de-courson/code/time_discounting_model/svg_figure/2.png",bbox_inches="tight", pad_inches=.05)
-plt.clf()
+plt.close(fig)
 
 fig, ax = plt.subplots()
 
@@ -241,6 +229,7 @@ ax.annotate(
 )
 
 plt.savefig("/Users/b.de-courson/code/time_discounting_model/svg_figure/3.png",bbox_inches="tight", pad_inches=.05)
+plt.close(fig)
 
 fig, ax = plt.subplots()
 
@@ -283,6 +272,7 @@ ax.annotate(
 )
 
 plt.savefig("/Users/b.de-courson/code/time_discounting_model/svg_figure/4.png",bbox_inches="tight", pad_inches=.05)
+plt.close(fig)
 ```
 
 ```{r}
@@ -296,7 +286,7 @@ knitr::include_graphics("svg_figure/figure.svg")
 
 ```{python}
 #| echo: false
-#| fig.cap: "Time discounting depending on the initial level of resources $x_0$. Here, we assume neutral future expectations ($d=0$), and $\\sigma = 1$. The vertical dashed line marks the desperation threshold, the horizontal one marks time neutrality. The y-axis is truncated at .1 and 10 for legibility."
+#| fig.cap: "Time discounting depending on the initial level of resources $x_0$. Higher time discounting indicates a stronger preference for the present. Here, we assume neutral future expectations ($d=0$), and $\\sigma = 1$. The vertical dashed line marks the desperation threshold, the horizontal one marks time neutrality. The y-axis is truncated at .1 and 10 for legibility."
 
 
 import numpy as np
@@ -399,14 +389,14 @@ In Fig. 2, we plot discounting levels depending on $x_0$, assuming neutral futur
 
 The agent becomes impatient ($MRIS > 1$) when $x_0$ is very close to the threshold. In this region, meeting the threshold hangs in the balance in both periods, but greater uncertainty about the future makes immediate gains more important. More precisely, she can thus be quite sure to need the resources in the short term, but in the long term, her situation is likely to have changed more. Whether her future condition improves or worsens, the probability of being near the threshold declines (Fig. 3), reducing the marginal value of future resources.
 
-Fig. 3 illustrates these two results by comparing the probability that a marginal resource shifts the agent above the threshold in each period. Analytically, for $x_0 > 0$, $\phi_{\sigma^2}(x_0) > \phi_{2\sigma^2}(x_0) \Longleftrightarrow x_0 < \sigma \sqrt{2\ln 2}$. This defines the region in which the agent prefers present resources in the 'additive penalty' case: $MRIS > 1 \Leftrightarrow x_0 < \sigma \sqrt{2\ln 2}$ (Fig. 3). In the 'hibernation' scenario, it is a sufficient condition for $MRIS > 1$ (see SI). This implies that the size of this 'impatience' region is roughly proportional to the volatility $\sigma$: higher uncertainty requires a higher buffer to be secure in the present. However, volatility does not affect overall time preference directionally. Instead, it acts like a scaling parameter, expanding both precautionary and impatient zones (Fig. S1). The pattern is also robust to changes in the parameter $w$ (Fig. 6).
+Fig. 3 illustrates these two results by comparing the probability that a marginal resource shifts the agent above the threshold in each period. Analytically, for $x_0 > 0$, $\phi_{\sigma^2}(x_0) > \phi_{2\sigma^2}(x_0) \Longleftrightarrow x_0 < \sigma \sqrt{2\ln 2}$. This defines the region in which the agent prefers present resources in the 'additive penalty' case: $MRIS > 1 \Leftrightarrow x_0 < \sigma \sqrt{2\ln 2}$ (Fig. 3). In the 'hibernation' scenario, $x_0 < \sigma \sqrt{2\ln 2}$ is a sufficient condition for $MRIS > 1$ (see SI). This implies that the size of this 'impatience' region is roughly proportional to the volatility $\sigma$: higher uncertainty requires a higher buffer to be secure in the present. However, volatility does not affect overall time preference directionally. Instead, it acts like a scaling parameter, expanding both precautionary and impatient zones (Fig. S1). The pattern is also robust to changes in the parameter $w$ (Fig. S2).
 
-These results are related to the more general concept of 'prudence', defined in utility theory as the convexity of marginal utility -- formally, the third derivative of the utility function, usually assumed to be positive. Under this assumption, uncertainty increases expected marginal utility: by Jensen's inequality, if $U'$ is convex $\mathbb{E}(U'(x)) \ge U'(\mathbb{E}(x))$. This leads to 'precautionary savings': when future resources are on average equal to present ones but uncertain, one should save, as the risk of being worse off tomorrow outweighs the benefits of being better off now. However, in our model, marginal utility is bell-shaped in all four scenarios, and thus convex for high values -- hence patience at those level of resources -- but concave around the desperation threshold, at the cusp of the bell. This point of view allows to recover the above result in the time-separable scenarios: in the 'additive penalty' scenario, $U'''(x) > 0 \Longleftrightarrow |x|<\sigma$. Like in our model, this results in time discounting in a region centered around the threshold, and of a width proportional to $\sigma$, but $\sqrt{2\ln 2}$ smaller -- as this compares marginal utility in time $1$ and $1+\epsilon$ rather than time 1 and time 2 as in the above model. A concave marginal utility reverses the Jensen inequality: $\mathbb{E}(U'(x)) \le U'(\mathbb{E}(x))$, meaning that uncertainty makes resources less useful in the future, in expectation. This reasoning is analogous to the one-dimensional heat equation: in our framework, time has a 'diffusive' effect, it brings randomness, and therefore spreads marginal utility (Fig. 3). As in the heat equation ($\frac{df}{dt}\propto \frac{d^2f}{d^2x}$), a resource is expected to be less useful in the future if and only if expected marginal utility is concave at that point.
+These results are related to the more general concept of 'prudence', defined in utility theory as the convexity of marginal utility -- formally, the third derivative of the utility function, usually assumed to be positive. Under this assumption, uncertainty increases expected marginal utility: by Jensen's inequality, if $U'$ is convex $\mathbb{E}(U'(x)) \ge U'(\mathbb{E}(x))$. This leads to 'precautionary savings': when future resources are on average equal to present ones but uncertain, one should save, as the risk of being worse off tomorrow outweighs the benefits of being better off now. However, in our model, marginal utility is bell-shaped in all four scenarios, and thus convex for high values -- hence patience at those level of resources -- but concave around the desperation threshold, at the cusp of the bell. This point of view allows to recover the above result in the time-separable scenarios: in the 'additive penalty' scenario, $U'''(x) > 0 \Longleftrightarrow |x|<\sigma$. This results in time discounting in a region centered around the threshold, and of a width proportional to $\sigma$, but $\sqrt{2\ln 2}$ smaller -- as this compares marginal utility in time $1$ and $1+\epsilon$ rather than time 1 and time 2 as in the above model. A concave marginal utility reverses the Jensen inequality: $\mathbb{E}(U'(x)) \le U'(\mathbb{E}(x))$, meaning that uncertainty makes resources less useful in the future, in expectation. This reasoning is analogous to the one-dimensional heat equation: in our framework, time has a 'diffusive' effect, it brings randomness, and therefore spreads marginal utility (Fig. 3). As in the heat equation ($\frac{df}{dt}\propto \frac{d^2f}{d^2x}$), a resource is expected to be less useful in the future if and only if expected marginal utility is concave at that point.
 
 ```{python}
 #| echo: false
 #| fig-show: hold
-#| fig.cap: "Normal probability density functions $\\phi_{\\sigma^2}$ and $\\phi_{2\\sigma^2}$. They represent the probability density function of $x_1$ and $x_2$, assuming $x_0 = 0$ and $d=0$. Equivalently, due to the Gaussian density symmetry, they describe the likelihood that future resource levels $x_1$ and $x_2$ are exactly zero, given $x_0=x$. This yields the 'threshold effect' (see Results) on marginal utility: the probability that an extra resource pushes one above the threshold. In the central region ($|x| < \\sqrt{2ln(2)}$), an extra resource is more valuable to cross the threshold in the first period than in the second, and vice versa outside this region."
+#| fig.cap: "Normal probability density functions $\\phi_{\\sigma^2}$ and $\\phi_{2\\sigma^2}$. The two functions respectively represent the probability density function of $x_1$ and $x_2$, assuming $x_0 = 0$ and $d=0$. Equivalently, due to the Gaussian density symmetry, they describe the likelihood that future resource levels $x_1$ and $x_2$ are exactly zero, given $x_0=x$. This yields the 'threshold effect' (see Results) on marginal utility: the probability that an extra resource pushes one above the threshold. In the central region ($|x| < \\sqrt{2ln(2)}$), an extra resource is more valuable to cross the threshold in the first period than in the second, and vice versa outside this region."
 
 
 X = np.linspace(-4, 4, 1000)
@@ -448,7 +438,7 @@ The U-shape of Fig. 4 is valid for any $x_0$, but the point of maximum patience 
 
 ```{python}
 #| echo: false
-#| fig.cap: Time discounting depending on future expectations $d$, for $x_0=0$ and $\sigma=1$. Higher time discounting implies a stronger preference for the present. The vertical dashed line marks neutral future expectations, the horizontal one marks time neutrality. The y-axis is truncated at 1/30 and 30, for legibility. 
+#| fig.cap: Time discounting depending on future expectations $d$, for $\sigma=1$ and $x_0=0$, that is, for an agent starting exactly at the threshold. The vertical dashed line marks neutral future expectations, the horizontal one marks time neutrality. The y-axis is truncated at 1/30 and 30, for legibility. 
 
 fig, axes = plt.subplots(2, 2, figsize=(8, 8),sharey=True)  # Adjust figsize as needed
 D = np.linspace(-5,5)
@@ -489,19 +479,19 @@ plt.tight_layout(rect=[0, 0.05, 1, 1])
 
 ## Discussion
 
-Time discounting in poverty is often justified on intuitive grounds [@sharma2023; @mell2021; @frankenhuis2020; @epper2015; @haushoferNegativeIncomeShocks2013; @fisher1930] by what we have called Earn's argument: in poverty, one 'needs to eat today', and thus prioritizes immediate needs. This paper began with a challenge to that idea: if one expects to also be in poverty tomorrow, then urgent needs today do not, by themselves, justify discounting the future. 'Need' is a folk psychological concept, and a clearer specification is needed. Based on the desperation threshold model, we propose that need corresponds to a steep region in the utility function -- steeper than both above (where needs are met) and below (where they are definitely not). We introduced four stylized scenarios of need, each producing distinct predictions. These divergences show that Earn's argument is not trivial, and a formal model was needed. However, all four scenarios converge on one finding: near the desperation threshold, one should discount the future (Fig. 2). Counter-intuitively, this occurs not because the individual anticipates smaller needs, but because she anticipates being less likely to face them (Fig. 3). She definitely finds herself in need now, but is uncertain about whether she will find herself in need later; later, she may have either escaped poverty or fallen so far below that the additional resources then will be futile.
+Time discounting in poverty is often justified on intuitive grounds [@sharma2023; @mell2021; @frankenhuis2020; @epper2015; @haushoferNegativeIncomeShocks2013; @fisher1930] by what we have called Earn's argument: in poverty, one 'needs to eat today', and thus prioritizes immediate needs. This paper began with a challenge to that idea: if one expects to also be in poverty tomorrow, then urgent needs today do not, by themselves, justify discounting the future. 'Need' is a folk psychological concept, and a clearer specification is needed. Based on the DTM, we propose that need corresponds to a steep region in the utility function -- steeper than both above (where needs are met) and below (where they are definitely not). We introduced four stylized scenarios of need, each producing distinct predictions. These divergences show that Earn's argument is not trivial, and a formal model was needed. However, all four scenarios converge on one finding: near the desperation threshold, one should discount the future (Fig. 2). Counter-intuitively, this occurs not because the individual anticipates smaller needs, but because she anticipates being less likely to face them (Fig. 3). She definitely finds herself in need now, but is uncertain about whether she will find herself in need later; later, she may have either escaped poverty or fallen so far below that the additional resources then will be futile.
 
 Two additional factors can amplify this effect. First, when agents hold directional expectations about their future -- whether optimistic or pessimistic ($d \ne 0$), they expect to move further from the threshold in one direction or the other, and therefore discount the future more (Fig. 4). Second, when failing to meet the threshold carries irreversible consequences, as in the 'game over' and 'all in vain' scenarios, the agent focuses on short-term needs in order for there to be a tomorrow at all. This last result echoes previous models [@chavas2013], as well collection risk explanations, albeit in a state-dependent fashion. The two other effects (the effect of uncertainty and of $d \ne 0$) are however new, and direct consequences of the desperation threshold assumption.
 
 When only the 'uncertainty' effect is present (Fig. 2A&B), our model predicts only a modest effect on time discounting: at best, $MRIS = \sqrt{2}$. This implies that one would require 1.41€ tomorrow to give up 1€ today. This result should not be interpreted literally: for technical and simplicity reasons (see Methods), our model compares two future time points rather than present versus future, with the second period being $\sqrt{2}$ times more uncertain than the first. In fact, maximum discounting is determined by the ratio of the standard deviation of the resource levels at the two time periods. At the limit, if $x_1$ was known almost perfectly and we kept a discontinuous utility function, our model yields infinite discounting at the threshold in all four scenarios. This result also has an intriguing consequence if we vary the delay between time periods: in standard random walks or Brownian motion, variance increases linearly with time, which makes the valuation of the reward proportional to the square root of the delay. This is reminiscent of hyperbolic discounting, but with an even more extreme 'present bias': compared to exponential discounting, valuation drops heavily for short delays, and then very slowly. Thus, our model provides a possible rational explanation for non-exponential discounting and 'present-bias' which is commonly observed empirically, but often interpreted as 'time inconsistency' [@frederick2002].
 
-Importantly, this effect occurs on both sides of the desperation threshold (Fig. 2). This contrasts with the implications of the desperation threshold on risk taking [@decourson2021; @decoursonWhyViolenceHigh2023b], that predict a shift from extreme risk taking to extreme risk avoidance at the threshold. In other words, the DTM predicts that while poverty has a polarizing effect on risk taking -- either increasing or decreasing it -- it uniformly increases time discounting. This aligns with empirical findings showing that poverty can increase or decrease risk taking, but that the effect on time discounting is consistently positive [@haushofer].
+Importantly, high time discounting occurs on both sides of the desperation threshold (Fig. 2). This contrasts with the implications of the desperation threshold on risk taking [@decourson2021; @decoursonWhyViolenceHigh2023b], that predict a shift from extreme risk taking to extreme risk avoidance at the threshold. In other words, the DTM predicts that while poverty has a polarizing effect on risk taking -- either increasing or decreasing it -- it uniformly increases time discounting. This aligns with empirical findings showing that poverty can increase or decrease risk taking, but that the effect on time discounting is consistently positive [@haushofer].
 
 What real-world behaviors might our model explain? We argue that it provides a new possible rational account of decisions that alleviate need in the short-term, even if they lead to possibly greater need later. It applies particularly well to behaviors like acquisitive crime in contexts of pressing need [@rossmo2022; @topalli2015; @jacobscrime1999], or to payday loans uptake [@bertrand2011; @dobbie2013]. It does not, as presented here, account for, for example, high consumption of 'temptation goods' in deprived populations [@banerjee2010]. To extend the model to cover those goods, we would have to posit needs that those goods serve, such as reputational or signalling needs. Alternatively, the consumption of such goods may be a maladaptive byproduct of increased discounting whose 'proper domain' [@sperber1994] is need goods.
 
-A second common prediction across our four scenarios is that when above the threshold but still vulnerable in the long run, one should be particularly patient, out of caution (Fig. 2). This intuition echoes the concept of 'prudence' and 'precautionary savings' in microeconomics. However, standard utility theory predicts precautionary saving across the social ladder, and in particular among individuals with low resources. In contrast, our model predicts that patience should peak among the 'middle class', that Ravaillon [@ravallion2016] defines as those "who are not considered 'poor' in a specific society but face a non-negligible chance of falling into poverty" (p.270). We are not aware of cross-sectional data supporting our prediction that the middle class is more patient than the upper class: on the contrary, Epper [@epper2020] finds that the negative association between resources and time discounting "exists through the wealth distribution" (p. 1177). However, our prediction echoes multiple theories in social sciences and economic history, which claim that patience and saving belong to so-called 'middle class values' [@veblen1899; @weber1905; @mccloskey2007; @doepke2008]. This view is famously expressed by Weber [@weber1905], who argued that the 'protestant ethic' --- emphasizing thrift and self-discipline --- emerged among the upper-middle class, not the aristocracy. Doepke [@doepke2008], studying 18th-century Britain, drew a more direct link to discounting behavior: "the middle class developed a system of preferences and values centered around parsimony, the work ethic, and delay of gratification," whereas "members of the upper class displayed a low propensity to save and accumulated debt, which suggests low patience" (p. 749--750). Our model also resonates with Sharma's work [@sharma2023], which finds that "Perceptions of scarcity that threatened needs with shorter time horizons predicted a significantly increased preference for smaller, sooner outcomes \[...\], while perceptions of scarcity that threatened needs with longer time horizons predicted a significantly increased preference for larger, later outcomes" (p. 1040). We hope our model encourages further empirical work to rigorously test this prediction in contemporary populations.
+A second common prediction across our four scenarios is that when above the threshold but still vulnerable in the long run, an agent should be particularly patient, out of caution (Fig. 2). This intuition echoes the concept of 'prudence' and 'precautionary savings' in microeconomics. However, standard utility theory predicts precautionary saving across the social ladder, and in particular among individuals with low resources. In contrast, our model predicts that patience should peak among the 'middle class', that Ravaillon [@ravallion2016] defines as those "who are not considered 'poor' in a specific society but face a non-negligible chance of falling into poverty" (p.270). We are not aware of cross-sectional data supporting our prediction that the middle class is more patient than the upper class: on the contrary, Epper [@epper2020] finds that the negative association between resources and time discounting "exists through the wealth distribution" (p. 1177). However, our prediction echoes multiple theories in social sciences and economic history, which claim that patience and saving belong to so-called 'middle class values' [@veblen1899; @weber1905; @mccloskey2007; @doepke2008]. This view is famously expressed by Weber [@weber1905], who argued that the 'protestant ethic' --- emphasizing thrift and self-discipline --- emerged among the upper-middle class, not the aristocracy. Doepke [@doepke2008], studying 18th-century Britain, drew a more direct link to discounting behavior: "the middle class developed a system of preferences and values centered around parsimony, the work ethic, and delay of gratification," whereas "members of the upper class displayed a low propensity to save and accumulated debt, which suggests low patience" (p. 749--750). Our model also resonates with Sharma's work [@sharma2023], which finds that "Perceptions of scarcity that threatened needs with shorter time horizons predicted a significantly increased preference for smaller, sooner outcomes \[...\], while perceptions of scarcity that threatened needs with longer time horizons predicted a significantly increased preference for larger, later outcomes" (p. 1040). We hope our model encourages further empirical work to rigorously test this prediction in contemporary populations.
 
-The four scenarios diverge sharply in their predictions far below the threshold (Fig. 2). If falling below the threshold has irreversible consequences (as in the 'game over' and 'all in vain' scenarios), the model predicts extreme impatience. In the 'hibernation' case, the agent becomes maximally patient. In the 'additive penalty' scenario, she remains time-neutral. We do not argue that one of the scenario best captures empirical reality. Rather, each scenario may correspond to different real-world situations, depending on which basic need is threatened. For example, threats to survival such as starvation may be best modeled as an irreversible threshold, whereas more symbolic or social needs --- such as Adam Smith's 'linen shirt' --- may align with the logic of the 'hibernation' scenario, and rental eviction may fall somewhere in between. In any case, the specific predictions below the threshold have limited implications for real-world population patterns. Such states are likely rare and transient, as one would seek external help or engage in risk-taking in this situation [@decourson]. If these cases are indeed rare, all four scenarios converge on predicting an L-shaped association between resources and time discounting --- high discounting in poverty, patience in the middle class, and time neutrality among the wealthy.
+The four scenarios diverge sharply in their predictions far below the threshold (Fig. 2). If falling below the threshold has irreversible consequences (as in the 'game over' and 'all in vain' scenarios), the model predicts extreme impatience. In the 'hibernation' case, the agent becomes maximally patient. In the 'additive penalty' scenario, she remains time-neutral. We do not argue that one of the scenario best captures empirical reality. Rather, each scenario may correspond to different real-world situations, depending on which basic need is threatened. For example, threats to survival such as starvation may be best modeled as an irreversible threshold, whereas more symbolic or social needs --- such as Adam Smith's 'linen shirt' --- may align with the logic of the 'hibernation' scenario, and rental eviction may fall somewhere in between. In any case, the specific predictions below the threshold have limited implications for real-world population patterns. Such states are likely rare and transient, as one would seek external help or engage in risk-taking in this situation [@decourson]. If these cases are indeed rare, all four scenarios converge on predicting high discounting in poverty, patience in the middle class, and time neutrality among the wealthy.
 
 Our model also sheds light on how expectations about the future shape time preferences. In prior models of time discounting in poverty [@epper2015], and more generally in standard economic theory [@friedman1957], the effect of expectations is monotonic: the brighter one expects her future material situation to be, the more one prefers immediate resources. Yet in reality, extremely impatient behaviors such as acquisitive crime are often concentrated among populations with persistently pessimistic expectations [@anderson2000]. In multiple large-scale surveys, Gladstone & Pomerance [@gladstone2025] find an interaction effect: individuals with both low income and pessimistic beliefs save less than others (Fig. 4). Our model predicts a U-shaped effect of expectations. It can thus reconcile prior models -- we also find that optimism can generate time discounting -- with these empirical findings.
 
@@ -511,17 +501,24 @@ Our findings have implications for public policy. Impatient behavior in poverty 
 
 The authors thank Thomas Epper, Jean-Baptiste André, Aurélien Espic, Ulysse Klatzmann, Camille Boissel and Arnaud Wolff for helpful discussions.
 
+## Data availability
+The quarto code used to generate this article can be found on Github: <https://github.com/regicid/time_discounting_model/>. It contains the python and svg code used to generate the figures.
+
+
 ## Funding
+
+BdC’s and DN's contributions have been supported by the Agence Nationale de la Recherche (ANR-23-CE28-0005-01), EUR FrontCog  (ANR-17-EURE-0017) and PSL University (ANR-10-IDEX-0001-02) . WEF’s contributions have been supported by the Dutch Research Council (V1.Vidi.195.130) and the James S. McDonnell Foundation (<https://doi.org/10.37717/220020502).>
 
 ## References
 
 ::: {#refs}
 :::
-
-## Appendix
-
 ```{=latex}
 \newpage
+```
+# Appendix
+
+```{=latex}
 \setcounter{figure}{0}
 \renewcommand{\thefigure}{S\arabic{figure}}
 ```
@@ -554,7 +551,7 @@ with $\forall i \in \{1,2\}, \epsilon_i \sim \mathcal{N}(0,\sigma^2)$
 
 #### Additive penalty
 
-In this scenario, the utility is the final state, minus a penalty for each period spent below the threshold 0.
+In this scenario, the utility is the final state, minus a penalty for each period spent below the threshold $0$.
 
 $$
 U(x_1,x_2) = x_1 + x_2 - w*(x_1<0+x_2<0)
@@ -562,7 +559,7 @@ $$
 
 Clearly, $x_1 \sim \mathcal{N}(x_0,\sigma^2)$ $x_2 \sim \mathcal{N}(x_0,2\sigma^2)$
 
-We have (denoting $\phi_\sigma$ the normal probability density of mean 0 and variance $\sigma^2$:
+We have (denoting $\phi_\sigma$ the normal probability density of mean $0$ and variance $\sigma^2$):
 
 $$
 \begin{aligned}
@@ -587,7 +584,7 @@ In our case, differentiating under the integral and using the symmetry of the no
 $$MRIS(x_0) = \frac{1+\frac w\sigma\phi(\frac{x_0}{\sigma}) }{1+\frac{w}{\sqrt 2 \sigma}\phi(\frac{x_0+d}{\sqrt{2}\sigma})}
 $$
 
-We can make a few observations: if $d=0$, the MRIS is an even function ($\forall x_0 \in \mathbb{R}, MRIS(-x_0) = MRIS(x_0)$), symmetrical around the desperation threshold 0. It reaches a maximum at 0, that is, at the desperation threshold ($MRIS'(0) = 0$, $MRIS''(0) < 0$). This maximum is:
+We can make a few observations: if $d=0$, the MRIS is an even function ($\forall x_0 \in \mathbb{R}, MRIS(-x_0) = MRIS(x_0)$), symmetrical around the desperation threshold $0$. It reaches a maximum at 0, that is, at the desperation threshold ($MRIS'(0) = 0$, $MRIS''(0) < 0$). This maximum is:
 
 $$
 MRIS(0) = \frac{1+\frac{w}{\sqrt{2 \pi}\sigma}}{1+\frac{w}{2\sqrt \pi\sigma}}
@@ -622,13 +619,13 @@ $$
 
 Therefore, $$
 \mathbb{E}(U) = \int_{-x_0-\Delta x_1}^{+\infty}(x_0+\Delta x_1 +x+w)\phi(x)dx + \int_{-\infty}^{+\infty}\int_{-x_0-d-y - \Delta x_2}^{+\infty}(x_0+\Delta x_2 + x+y+d+w)\phi(x)\phi(y)dxdy
-$$ Marginal utilities are computed in a similar way as in the previous scenario, using Leibniz rule: $$
+$$ Marginal utilities are computed in a similar way as in the previous scenario, using the Leibniz rule: $$
 \frac{d\mathbb{E}(U)}{dx_1} = \int_{-x_0}^{+\infty}\phi_\sigma(x)dx + w \phi_\sigma(-x_0) =\Phi_\sigma(x_0) + w\phi_\sigma(x_0) = \Phi(x_0/\sigma) + \frac w\sigma\phi(x_0/\sigma)
 $$
 
 $$
 \frac{d\mathbb{E}(U)}{dx_2} = \int_{-x_0-d}^{+\infty}\frac{1}{\sigma\sqrt{2}}\phi(\frac{x}{\sigma\sqrt{2}})dxdy + \frac{w}{\sigma\sqrt{2}}\phi(\frac{x_0+d}{\sigma\sqrt{2}}) = \Phi(\frac{x_0+d}{\sigma\sqrt{2}}) + \frac{w}{\sigma\sqrt{2}}\phi(\frac{x_0+d}{\sigma\sqrt{2}})
-$$ Like in the first scenario, marginal utility in the second time period has the same shape as in the first, with only an increased variance. The formula has an intuitive interpretation. It is the probability to be above the threshold by that time (in which case you derive utility from extra resources), plus the density at the threshold, weighted by $w$ (the utility at the threshold).
+$$ Like in the first scenario, marginal utility in the second time period has the same shape as in the first, with only an increased variance. The formula has an intuitive interpretation. It is the probability of being above the threshold by that time (in which case you derive utility from extra resources), plus the density at the threshold, weighted by $w$ (the utility at the threshold).
 
 It is not possible to derive analytically a necessary and sufficient condition for $MRIS > 1$, but the one found in the first scenario can be shown to be a sufficient condition for positive $x_0$. Numerical results show that this actual region is slightly larger (see Fig. 2B in the main manuscript).
 
@@ -659,22 +656,22 @@ $$
 \end{aligned}
 $$
 
-This formula is cumbersome, but can be interpreted. The first term is the probability to be able to derive utility from the resources. The second term is the density to be at the threshold in the first time period, weighted by several parameters. First, $w+d$, as $x_1=0$, $\mathbb{E}(x_2) =d$, so one expects to get a utility $w+d$. Second, $\Phi_\sigma(d)$, which is the probability to stay above the threshold in the second time period, given that $x_1 = 0$ (if one falls back below the threshold in the second period, having reached it in the first is useless). Last, one adds $\sigma^2\phi_\sigma(x_0+d))$, which is the partial expectation of $x_2$ conditional on x_2 \> 0: there is a chance that one gets more resources in the second period, which brings utility that one would not have had if not above the threshold in the first.
+This formula is cumbersome, but can be interpreted. The first term is the probability of being able to derive utility from the resources. The second term is the density to be at the threshold in the first time period, weighted by several parameters. First, $w+d$, as $x_1=0$, $\mathbb{E}(x_2) =d$, so one expects to get a utility $w+d$. Second, $\Phi_\sigma(d)$, which is the probability of staying above the threshold in the second time period, given that $x_1 = 0$ (if one falls back below the threshold in the second period, having reached it in the first is useless). Last, one adds $\sigma^2\phi_\sigma(x_0+d))$, which is the partial expectation of $x_2$ conditional on $x_2 > 0$: there is a chance that one gets more resources in the second period, which brings utility that one would not have had if not above the threshold in the first.
 
 The marginal utility in the second period is: $$
 \frac{d\mathbb{E}(U)}{dx_2} = 1\cdot \int_{-x_0}^{+\infty}\int_{-x_0-y}^{+\infty}\phi(x) \phi(y) dx dy + w\cdot\int_{-x_0}^{+\infty}\phi(y)\phi(-x_0-d-y)dy
 $$
 
-The second member simplifies (after a change of variable):
+After a change of variable in the second integral:
 
 $$
 \begin{aligned}
 \frac{d\mathbb{E}(U)}{dx_2} &= P(x_1 > 0 \cap x_2 > 0) + \frac{e^{\frac{-(x_0+d)^2}{4}}}{{2\pi\sigma^2}}\int_{-x_0}^{+\infty}e^{(\sqrt{2}y+(x_0+d)/\sqrt{2})^2/2}dy \\
 &= P(x_1 > 0 \cap x_2 > 0) + w\phi_{\sqrt{2}\sigma}\left( x_0+d \right)\Phi_{\sqrt{2}\sigma}(x_0-d)
 \end{aligned}
-$$ This formula is simpler to interpret: the first term is still the probability to enjoy the extra resource because above the threshold in both periods, and the second is the density of $x_2$ in 0 (intuitively, the chance that the extra resource pushes one above the threshold), weighted by $w$ (the utility at the threshold), and $\Phi_{\sqrt{2}\sigma}(x_0-d)$ gives, intuitively, the probability to have been above the threshold in the first period given that one is right at the threshold in the second.
+$$ This formula is simpler to interpret: the first term is still the probability ef enjoying the extra resource because above the threshold in both periods, and the second is the density of $x_2$ in $0$ (intuitively, the chance that the extra resource pushes one above the threshold), weighted by $w$ (the utility at the threshold), and $\Phi_{\sqrt{2}\sigma}(x_0-d)$ gives, intuitively, the probability of having been above the threshold in the first period given that one is right at the threshold in the second.
 
-For very low values of $x_0$, we can look for equivalents of the terms. First, we get the equivalent for the probability to be above in both time steps. The intuition here is that the normal density decays so fast that the majority of the probability mass allowing survival is concentrated just above 0. So, if $x_1>0$ in spite of $x_0 << 0$, most likely $x_1 \sim 0$, and then we need $\epsilon_2 > -d$ to stay above the threshold in $t_2$. Formally, we split the integral and show that the rest becomes negligible. Here goes:
+For very low values of $x_0$, we can look for equivalents of the terms. First, we get the equivalent for the probability of being above in both time steps. The intuition here is that the normal density decays so fast that the majority of the probability mass allowing survival is concentrated just above $0$. So, if $x_1>0$ in spite of $x_0 << 0$, most likely $x_1 \sim 0$, and then we need $\epsilon_2 > -d$ to stay above the threshold in $t_2$. Formally, we split the integral and show that the rest becomes negligible. Here goes:
 
 $$
 \begin{aligned}
@@ -682,7 +679,7 @@ $$
 &= \int_{-x_0}^{+\infty} \int_{0}^{+\infty} \phi(x) \phi(y)\,dx\,dy + \int_{-x_0}^{+\infty} \int_{-x_0 - y - d}^{-d} \phi(x) \phi(y)\,dx\,dy \\
 &= \Phi(x_0) \Phi(d) + R(x_0)
 \end{aligned}
-$$ Now, inside the rest integral, we remark that $\forall x \in [-x_0 - y - d,-d], \phi(x) \le \phi(-d) = \phi(d)$. We minimize the rest, and then we can make an explicit integration of the lower bound.
+$$ Now, inside the rest integral $R$, we remark that $\forall x \in [-x_0 - y - d,-d], \phi(x) \le \phi(-d) = \phi(d)$. We minimize the rest, and then we can make an explicit integration of the lower bound.
 
 $$
 \begin{aligned}
@@ -835,5 +832,5 @@ fig.text(0.53, 0.02, "Resources ($x_0$)", ha='center', va='center', fontsize=20,
 # Add a big y label in the middle (to the left of the subplots)
 fig.text(0.02, 0.5, "Time discounting", ha='center', va='center', rotation='vertical', fontsize=20, fontweight='bold')
 plt.ylim((.1,10));
-plt.tight_layout(rect=[0, 0.05, 1, 1])
+plt.tight_layout(rect=[.02, 0.05, 1, 1])
 ```
